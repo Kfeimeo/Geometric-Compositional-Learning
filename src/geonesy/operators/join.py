@@ -81,6 +81,10 @@ class Joined(DerivedCurve):
             else:
                 local = B.zeros_like(t)
                 mask = t != t  # all False; zero-length leaf, see below
+            if i > 0:
+                mask = mask & (t > 0.0)      # t = 0 belongs to the first leaf only
+            if i < n - 1:
+                mask = mask & (t < 1.0)      # t = 1 belongs to the last leaf only
             if i == 0:
                 mask = mask | (t <= 0.0)
                 local = B.where(t <= 0.0, B.zeros_like(t), local)

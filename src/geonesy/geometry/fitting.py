@@ -204,16 +204,21 @@ def fit_arc_endpoints(Q, s):
     e = ((X - Q[None, :, 0]) ** 2 + (Y - Q[None, :, 1]) ** 2).mean(1)
     i = int(np.argmin(e))
     beta = _BULGE[i]
-    if 0 < i < len(_BULGE) - 1 and _BULGE[i - 1] * _BULGE[i + 1] > 0:  # log-parabolic refinement
-        x = np.log(np.abs(_BULGE[i - 1:i + 2]))
-        y = e[i - 1:i + 2]
-        den = (x[0] - x[1]) * (x[0] - x[2]) * (x[1] - x[2])
-        if abs(den) > 1e-12:
-            a_ = (x[2] * (y[1] - y[0]) + x[1] * (y[0] - y[2]) + x[0] * (y[2] - y[1])) / den
-            b_ = (x[2] ** 2 * (y[0] - y[1]) + x[1] ** 2 * (y[2] - y[0]) + x[0] ** 2 * (y[1] - y[2])) / den
-            if a_ > 0:
-                xb = float(np.clip(-b_ / (2 * a_), x[0], x[2]))
-                beta = math.copysign(math.exp(xb), beta)
+    # two rounds of local refinement on a log-spaced grid around the best bulge
+    lo_b, hi_b = abs(beta) / 1.25, abs(beta) * 1.25
+    for _ in range(4):
+        bs = np.copysign(np.geomspace(lo_b, hi_b, 9), beta)
+        hh = bs * c / 2
+        RR = (c * c / 4 + hh * hh) / (2 * np.abs(hh))
+        CC = (A + B)[None] / 2 + nrm[None] * (hh - np.copysign(RR, hh))[:, None]
+        t0s = np.arctan2(A[1] - CC[:, 1], A[0] - CC[:, 0])
+        dts = -np.copysign(4 * np.arctan(np.abs(bs)), hh)
+        an = t0s[:, None] + dts[:, None] * s[None]
+        ee = ((CC[:, None, 0] + RR[:, None] * np.cos(an) - Q[None, :, 0]) ** 2
+              + (CC[:, None, 1] + RR[:, None] * np.sin(an) - Q[None, :, 1]) ** 2).mean(1)
+        k = int(np.argmin(ee))
+        beta = float(bs[k])
+        lo_b, hi_b = abs(bs[max(k - 1, 0)]), abs(bs[min(k + 1, 8)])
     Cc, Rr, t0, dt = _arc_from_bulge(A, B, beta)
     ang = t0 + dt * s
     pts = Cc[None] + Rr * np.stack([np.cos(ang), np.sin(ang)], 1)

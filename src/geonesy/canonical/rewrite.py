@@ -262,6 +262,44 @@ def r_adjacent_slices(e):
     return _merge_adjacent(e, test)
 
 
+def _bez_mergeable(a, b):
+    """PATH level: two Beziers that are consecutive de Casteljau pieces of one
+    parent curve (split at u) -> the parent.  The parent is reconstructed by
+    exact polynomial extrapolation of the left piece and verified against the
+    right piece (EXACT_TOL-scaled float guard)."""
+    from ..geometry.radius import bernstein_slice
+    ca, cb = to_curve(a), to_curve(b)
+    P, Q = ca.P, cb.P
+    if len(P) != len(Q) or len(P) < 3:
+        return None
+    scale = max(float(np.abs(P).max()), float(np.abs(Q).max()), 1.0)
+    if not _close(P[-1], Q[0], scale):
+        return None
+    l1, l2 = np.linalg.norm(P[-1] - P[-2]), np.linalg.norm(Q[1] - Q[0])
+    if l1 == 0 or l2 == 0:
+        return None
+    u = l1 / (l1 + l2)
+    parent = np.array(bernstein_slice([P[i] for i in range(len(P))], 0.0, 1.0 / u))
+    right = np.array(bernstein_slice([parent[i] for i in range(len(parent))], u, 1.0))
+    if not np.all(np.abs(right - Q) <= 1e3 * EXACT_TOL * scale):
+        return None
+    return from_curve(Bezier(parent, concat_radius(ca.radius, cb.radius, u)))
+
+
+def r_bez_merge(e):
+    return _merge_adjacent(e, lambda a, b: _bez_mergeable(a, b) if a.op == b.op == "Bez" else None)
+
+
+def r_region_orient(e):
+    """REGION level: S(f) = S(Rev f); pick the orientation with the smaller id."""
+    if e.op == "Region" and e.args[0].op != "Join":
+        from .normalizer import normalize
+        x = e.args[0]
+        y = normalize(Rev(x), "param")[0]
+        if y.id < x.id:
+            return Expr("Region", (y,))
+
+
 # ---- region rules -----------------------------------------------------------
 def _flat_sorted(e, op):
     if e.op != op:
@@ -326,6 +364,8 @@ GEOMETRIC = [
     Rule("arc-merge", "param", r_arc_merge),
     Rule("join-drop-dot", "param", r_join_drop_dot),
     Rule("adjacent-slices", "path", r_adjacent_slices),
+    Rule("bez-merge", "path", r_bez_merge),
+    Rule("region-orient", "region", r_region_orient),
     Rule("region-rev", "region", r_region_rev),
     Rule("region-join", "region", r_region_join),
 ]

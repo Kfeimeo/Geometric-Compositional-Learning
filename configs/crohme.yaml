@@ -1,0 +1,20 @@
+# GeoNeSy v0.1 – CROHME 2023 online task
+data_root: /home/user/data/crohme23/TC11_CROHME23   # or set CROHME23_ROOT
+cache_dir: results/cache
+model_path: results/model.pkl
+seed: 0
+workers: 4
+train_limit: null        # null = all real handwritten training expressions
+per_component: 30
+max_components: 24
+shrink: 0.4
+rel_shrink: 0.3
+rel_min_count: 60
+w_lm: 1.0
+tune: true
+tune_n: 300
+segmenter:
+  unexplained: -8.0
+  top_k: 3
+w_cls: 1.0
+w_rel: 1.0
