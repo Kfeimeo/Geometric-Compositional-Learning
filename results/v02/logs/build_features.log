@@ -1,0 +1,4 @@
+/home/user/Geometric-Compositional-Learning/src/geonesy/v02/geom.py:208: RuntimeWarning: invalid value encountered in divide
+  kap = (d[:, 0] * dd[:, 1] - d[:, 1] * dd[:, 0]) / sp ** 3
+{'gt_X': (118999, 295), 'gt_y': 118999, 'gt_expr': (118999,), 'junk_time4': (64693, 295), 'junk_time8': (64707, 295), 'junk_spatial6': (65073, 295)} 492 s
+{'gt_X': (5669, 295), 'gt_y': 5669, 'gt_expr': (5669,), 'junk_time4': (3140, 295), 'junk_time8': (3141, 295), 'junk_spatial6': (3151, 295)} 516 s

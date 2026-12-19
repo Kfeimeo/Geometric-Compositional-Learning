@@ -1,0 +1,397 @@
+{
+ "note": "non-official splits; oracle mode isolates the relation model; internal metric",
+ "sub_bases": [
+  "a",
+  "y",
+  "n"
+ ],
+ "splits": {
+  "sup_on_close_paren": {
+   "definition": "sup_on_close_paren",
+   "n_train_expr": 10408,
+   "n_train_removed": 560,
+   "n_heldout_test_expr": 88,
+   "n_heldout_edges": 125,
+   "seen_component_coverage": "all symbol classes and all six relation types remain in training (only the stated combination is removed)",
+   "potential_template_leakage": "the label bigram is not used in oracle mode; in auto mode the v0.1 classifier/bigram were trained on the full train split (noted)",
+   "results": {
+    "restricted/L0/oracle_seg+label": {
+     "expr_rate": 0.26136363636363635,
+     "lo": 0.18181818181818182,
+     "hi": 0.3522727272727273,
+     "n": 88,
+     "heldout_edge_recall": 0.408
+    },
+    "restricted/L0/auto": {
+     "expr_rate": 0.06818181818181818,
+     "lo": 0.022727272727272728,
+     "hi": 0.125,
+     "n": 88
+    },
+    "restricted/L1/oracle_seg+label": {
+     "expr_rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 88,
+     "heldout_edge_recall": 0.704
+    },
+    "restricted/L1/auto": {
+     "expr_rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 88
+    },
+    "restricted/L2/oracle_seg+label": {
+     "expr_rate": 0.29545454545454547,
+     "lo": 0.20454545454545456,
+     "hi": 0.38636363636363635,
+     "n": 88,
+     "heldout_edge_recall": 0.712
+    },
+    "restricted/L2/auto": {
+     "expr_rate": 0.10227272727272728,
+     "lo": 0.045454545454545456,
+     "hi": 0.17045454545454544,
+     "n": 88
+    },
+    "restricted/L3/oracle_seg+label": {
+     "expr_rate": 0.23863636363636365,
+     "lo": 0.1590909090909091,
+     "hi": 0.32954545454545453,
+     "n": 88,
+     "heldout_edge_recall": 0.392
+    },
+    "restricted/L3/auto": {
+     "expr_rate": 0.06818181818181818,
+     "lo": 0.022727272727272728,
+     "hi": 0.125,
+     "n": 88
+    },
+    "full/L0/oracle_seg+label": {
+     "expr_rate": 0.7159090909090909,
+     "lo": 0.625,
+     "hi": 0.8068181818181818,
+     "n": 88,
+     "heldout_edge_recall": 0.936
+    },
+    "full/L0/auto": {
+     "expr_rate": 0.13636363636363635,
+     "lo": 0.06818181818181818,
+     "hi": 0.2159090909090909,
+     "n": 88
+    },
+    "full/L1/oracle_seg+label": {
+     "expr_rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 88,
+     "heldout_edge_recall": 0.736
+    },
+    "full/L1/auto": {
+     "expr_rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 88
+    },
+    "full/L2/oracle_seg+label": {
+     "expr_rate": 0.36363636363636365,
+     "lo": 0.26136363636363635,
+     "hi": 0.45454545454545453,
+     "n": 88,
+     "heldout_edge_recall": 0.896
+    },
+    "full/L2/auto": {
+     "expr_rate": 0.125,
+     "lo": 0.056818181818181816,
+     "hi": 0.19318181818181818,
+     "n": 88
+    },
+    "full/L3/oracle_seg+label": {
+     "expr_rate": 0.7272727272727273,
+     "lo": 0.6363636363636364,
+     "hi": 0.8181818181818182,
+     "n": 88,
+     "heldout_edge_recall": 0.944
+    },
+    "full/L3/auto": {
+     "expr_rate": 0.125,
+     "lo": 0.056818181818181816,
+     "hi": 0.20454545454545456,
+     "n": 88
+    }
+   }
+  },
+  "sup_on_fraction": {
+   "definition": "sup_on_fraction",
+   "n_train_expr": 10960,
+   "n_train_removed": 0,
+   "n_heldout_test_expr": 0,
+   "n_heldout_edges": 0,
+   "seen_component_coverage": "all symbol classes and all six relation types remain in training (only the stated combination is removed)",
+   "potential_template_leakage": "the label bigram is not used in oracle mode; in auto mode the v0.1 classifier/bigram were trained on the full train split (noted)",
+   "skipped": "fewer than 30 held-out test expressions: numbers not reported"
+  },
+  "sup_on_radical": {
+   "definition": "sup_on_radical",
+   "n_train_expr": 10914,
+   "n_train_removed": 46,
+   "n_heldout_test_expr": 0,
+   "n_heldout_edges": 0,
+   "seen_component_coverage": "all symbol classes and all six relation types remain in training (only the stated combination is removed)",
+   "potential_template_leakage": "the label bigram is not used in oracle mode; in auto mode the v0.1 classifier/bigram were trained on the full train split (noted)",
+   "skipped": "fewer than 30 held-out test expressions: numbers not reported"
+  },
+  "sub_on_base_in_a/y/n": {
+   "definition": "sub_on_base_in_a/y/n",
+   "n_train_expr": 10402,
+   "n_train_removed": 613,
+   "n_heldout_test_expr": 95,
+   "n_heldout_edges": 200,
+   "seen_component_coverage": "all symbol classes and all six relation types remain in training (only the stated combination is removed)",
+   "potential_template_leakage": "the label bigram is not used in oracle mode; in auto mode the v0.1 classifier/bigram were trained on the full train split (noted)",
+   "results": {
+    "restricted/L0/oracle_seg+label": {
+     "expr_rate": 0.35789473684210527,
+     "lo": 0.2631578947368421,
+     "hi": 0.45263157894736844,
+     "n": 95,
+     "heldout_edge_recall": 0.61
+    },
+    "restricted/L0/auto": {
+     "expr_rate": 0.11578947368421053,
+     "lo": 0.05263157894736842,
+     "hi": 0.17921052631578804,
+     "n": 95
+    },
+    "restricted/L1/oracle_seg+label": {
+     "expr_rate": 0.031578947368421054,
+     "lo": 0.0,
+     "hi": 0.07368421052631578,
+     "n": 95,
+     "heldout_edge_recall": 0.785
+    },
+    "restricted/L1/auto": {
+     "expr_rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 95
+    },
+    "restricted/L2/oracle_seg+label": {
+     "expr_rate": 0.3473684210526316,
+     "lo": 0.25263157894736843,
+     "hi": 0.4421052631578947,
+     "n": 95,
+     "heldout_edge_recall": 0.795
+    },
+    "restricted/L2/auto": {
+     "expr_rate": 0.12631578947368421,
+     "lo": 0.06315789473684211,
+     "hi": 0.2,
+     "n": 95
+    },
+    "restricted/L3/oracle_seg+label": {
+     "expr_rate": 0.28421052631578947,
+     "lo": 0.2,
+     "hi": 0.37894736842105264,
+     "n": 95,
+     "heldout_edge_recall": 0.545
+    },
+    "restricted/L3/auto": {
+     "expr_rate": 0.09473684210526316,
+     "lo": 0.042105263157894736,
+     "hi": 0.15789473684210525,
+     "n": 95
+    },
+    "full/L0/oracle_seg+label": {
+     "expr_rate": 0.5894736842105263,
+     "lo": 0.49473684210526314,
+     "hi": 0.6947368421052632,
+     "n": 95,
+     "heldout_edge_recall": 0.905
+    },
+    "full/L0/auto": {
+     "expr_rate": 0.15789473684210525,
+     "lo": 0.09447368421052633,
+     "hi": 0.23157894736842105,
+     "n": 95
+    },
+    "full/L1/oracle_seg+label": {
+     "expr_rate": 0.031578947368421054,
+     "lo": 0.0,
+     "hi": 0.07368421052631578,
+     "n": 95,
+     "heldout_edge_recall": 0.81
+    },
+    "full/L1/auto": {
+     "expr_rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 95
+    },
+    "full/L2/oracle_seg+label": {
+     "expr_rate": 0.3684210526315789,
+     "lo": 0.2736842105263158,
+     "hi": 0.4631578947368421,
+     "n": 95,
+     "heldout_edge_recall": 0.865
+    },
+    "full/L2/auto": {
+     "expr_rate": 0.14736842105263157,
+     "lo": 0.08394736842105265,
+     "hi": 0.22105263157894736,
+     "n": 95
+    },
+    "full/L3/oracle_seg+label": {
+     "expr_rate": 0.6421052631578947,
+     "lo": 0.5473684210526316,
+     "hi": 0.7368421052631579,
+     "n": 95,
+     "heldout_edge_recall": 0.93
+    },
+    "full/L3/auto": {
+     "expr_rate": 0.15789473684210525,
+     "lo": 0.09447368421052633,
+     "hi": 0.23157894736842105,
+     "n": 95
+    }
+   }
+  },
+  "above_below_of_sum": {
+   "definition": "above_below_of_sum",
+   "n_train_expr": 10608,
+   "n_train_removed": 363,
+   "n_heldout_test_expr": 60,
+   "n_heldout_edges": 92,
+   "seen_component_coverage": "all symbol classes and all six relation types remain in training (only the stated combination is removed)",
+   "potential_template_leakage": "the label bigram is not used in oracle mode; in auto mode the v0.1 classifier/bigram were trained on the full train split (noted)",
+   "results": {
+    "restricted/L0/oracle_seg+label": {
+     "expr_rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 60,
+     "heldout_edge_recall": 0.010869565217391304
+    },
+    "restricted/L0/auto": {
+     "expr_rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 60
+    },
+    "restricted/L1/oracle_seg+label": {
+     "expr_rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 60,
+     "heldout_edge_recall": 0.0
+    },
+    "restricted/L1/auto": {
+     "expr_rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 60
+    },
+    "restricted/L2/oracle_seg+label": {
+     "expr_rate": 0.26666666666666666,
+     "lo": 0.16666666666666666,
+     "hi": 0.38333333333333336,
+     "n": 60,
+     "heldout_edge_recall": 0.4782608695652174
+    },
+    "restricted/L2/auto": {
+     "expr_rate": 0.03333333333333333,
+     "lo": 0.0,
+     "hi": 0.08333333333333333,
+     "n": 60
+    },
+    "restricted/L3/oracle_seg+label": {
+     "expr_rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 60,
+     "heldout_edge_recall": 0.010869565217391304
+    },
+    "restricted/L3/auto": {
+     "expr_rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 60
+    },
+    "full/L0/oracle_seg+label": {
+     "expr_rate": 0.5833333333333334,
+     "lo": 0.45,
+     "hi": 0.7,
+     "n": 60,
+     "heldout_edge_recall": 0.8586956521739131
+    },
+    "full/L0/auto": {
+     "expr_rate": 0.08333333333333333,
+     "lo": 0.016666666666666666,
+     "hi": 0.16666666666666666,
+     "n": 60
+    },
+    "full/L1/oracle_seg+label": {
+     "expr_rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 60,
+     "heldout_edge_recall": 0.0
+    },
+    "full/L1/auto": {
+     "expr_rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 60
+    },
+    "full/L2/oracle_seg+label": {
+     "expr_rate": 0.35,
+     "lo": 0.23333333333333334,
+     "hi": 0.4666666666666667,
+     "n": 60,
+     "heldout_edge_recall": 0.782608695652174
+    },
+    "full/L2/auto": {
+     "expr_rate": 0.03333333333333333,
+     "lo": 0.0,
+     "hi": 0.08333333333333333,
+     "n": 60
+    },
+    "full/L3/oracle_seg+label": {
+     "expr_rate": 0.6333333333333333,
+     "lo": 0.5166666666666667,
+     "hi": 0.75,
+     "n": 60,
+     "heldout_edge_recall": 0.9239130434782609
+    },
+    "full/L3/auto": {
+     "expr_rate": 0.06666666666666667,
+     "lo": 0.016666666666666666,
+     "hi": 0.13333333333333333,
+     "n": 60
+    }
+   }
+  },
+  "nesting_depth_ge3": {
+   "definition": "nesting_depth_ge3",
+   "n_train_expr": 10361,
+   "n_train_removed": 602,
+   "n_heldout_test_expr": 24,
+   "n_heldout_edges": 47,
+   "seen_component_coverage": "all symbol classes and all six relation types remain in training (only the stated combination is removed)",
+   "potential_template_leakage": "the label bigram is not used in oracle mode; in auto mode the v0.1 classifier/bigram were trained on the full train split (noted)",
+   "skipped": "fewer than 30 held-out test expressions: numbers not reported"
+  }
+ },
+ "meta": {
+  "git_commit": "7a7d72c9d09aa2c50129acfd779a7a52efaeb559",
+  "git_dirty": true,
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+  "cpu_count": 4,
+  "time": "2026-12-19 16:56:26",
+  "peak_rss_mb_self": 1206.31640625,
+  "peak_rss_mb_children": 1206.31640625
+ }
+}

@@ -1,0 +1,9 @@
+{'variant': 'M0_geometric(I+T+R)', 'dim': 139, 'top1': 0.8598, 'top5': 0.9769, 'sir_mean': 0.9981}
+{'variant': 'M2_base+structural_instances', 'dim': 162, 'top1': 0.852, 'top5': 0.9757, 'sir_mean': 0.9975}
+{'variant': 'M3_base+instances+predicates', 'dim': 176, 'top1': 0.846, 'top5': 0.9709, 'sir_mean': 0.9979}
+{'variant': 'M4_base+auto_templates', 'dim': 164, 'top1': 0.8615, 'top5': 0.9809, 'sir_mean': 0.9984}
+{'variant': 'M2only_structural_instances', 'dim': 23, 'top1': 0.6167, 'top5': 0.8444, 'sir_mean': 0.997}
+{'variant': 'M3only_instances+predicates', 'dim': 37, 'top1': 0.6003, 'top5': 0.81, 'sir_mean': 0.9967}
+{'variant': 'M4only_auto_templates', 'dim': 25, 'top1': 0.6723, 'top5': 0.8892, 'sir_mean': 0.9956}
+[saved results/v02/experiment_m/experiment_m.csv: 7 rows]
+[saved results/v02/experiment_m/experiment_m.json]

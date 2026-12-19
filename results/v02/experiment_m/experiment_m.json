@@ -1,0 +1,526 @@
+{
+ "rows": [
+  {
+   "variant": "M0_geometric(I+T+R)",
+   "dim": 139,
+   "n_train_symbols": 30029,
+   "n_dev_symbols": 5669,
+   "top1": 0.8597636267419297,
+   "top1_lo": 0.8490331148281145,
+   "top1_hi": 0.8702711926944009,
+   "top5": 0.9768918680543306,
+   "sir_sub_prims_k3_random": 0.9952372552478391,
+   "cpr_sub_prims_k3_random": 0.9975379565038982,
+   "sir_split_strokes_k2": 0.9970012347856765,
+   "cpr_split_strokes_k2": 0.9985638079606073,
+   "sir_reverse_all": 1.0,
+   "cpr_reverse_all": 1.0,
+   "sir_permute_global": 1.0,
+   "cpr_permute_global": 1.0,
+   "sir_mean": 0.9980596225083789
+  },
+  {
+   "variant": "M2_base+structural_instances",
+   "dim": 162,
+   "n_train_symbols": 30029,
+   "n_dev_symbols": 5669,
+   "top1": 0.8520021167754454,
+   "top1_lo": 0.8416594822697384,
+   "top1_hi": 0.8629592818823426,
+   "top5": 0.9756570823778444,
+   "sir_sub_prims_k3_random": 0.9941788675251367,
+   "cpr_sub_prims_k3_random": 0.9973084886128364,
+   "sir_split_strokes_k2": 0.9959428470629741,
+   "cpr_split_strokes_k2": 0.9979296066252588,
+   "sir_reverse_all": 1.0,
+   "cpr_reverse_all": 1.0,
+   "sir_permute_global": 1.0,
+   "cpr_permute_global": 1.0,
+   "sir_mean": 0.9975304286470277
+  },
+  {
+   "variant": "M3_base+instances+predicates",
+   "dim": 176,
+   "n_train_symbols": 30029,
+   "n_dev_symbols": 5669,
+   "top1": 0.8460045863467984,
+   "top1_lo": 0.8350568784799611,
+   "top1_hi": 0.8563636555237193,
+   "top5": 0.9708943376256836,
+   "sir_sub_prims_k3_random": 0.9955900511554066,
+   "cpr_sub_prims_k3_random": 0.9979149291075896,
+   "sir_split_strokes_k2": 0.9961192450167579,
+   "cpr_split_strokes_k2": 0.9979149291075896,
+   "sir_reverse_all": 1.0,
+   "cpr_reverse_all": 1.0,
+   "sir_permute_global": 1.0,
+   "cpr_permute_global": 1.0,
+   "sir_mean": 0.9979273240430411
+  },
+  {
+   "variant": "M4_base+auto_templates",
+   "dim": 164,
+   "n_train_symbols": 30029,
+   "n_dev_symbols": 5669,
+   "top1": 0.8615276062797671,
+   "top1_lo": 0.8511501974597738,
+   "top1_hi": 0.8720457805993422,
+   "top5": 0.9809490209913565,
+   "sir_sub_prims_k3_random": 0.996648438878109,
+   "cpr_sub_prims_k3_random": 0.9981572481572482,
+   "sir_split_strokes_k2": 0.9970012347856765,
+   "cpr_split_strokes_k2": 0.9987714987714987,
+   "sir_reverse_all": 1.0,
+   "cpr_reverse_all": 1.0,
+   "sir_permute_global": 1.0,
+   "cpr_permute_global": 1.0,
+   "sir_mean": 0.9984124184159464
+  },
+  {
+   "variant": "M2only_structural_instances",
+   "dim": 23,
+   "n_train_symbols": 30029,
+   "n_dev_symbols": 5669,
+   "top1": 0.6166872464279415,
+   "top1_lo": 0.600178528009347,
+   "top1_hi": 0.6319752952598562,
+   "top5": 0.8444170047627447,
+   "sir_sub_prims_k3_random": 0.9927676838948668,
+   "cpr_sub_prims_k3_random": 0.9979977116704806,
+   "sir_split_strokes_k2": 0.9950608572940554,
+   "cpr_split_strokes_k2": 0.9988558352402745,
+   "sir_reverse_all": 1.0,
+   "cpr_reverse_all": 1.0,
+   "sir_permute_global": 1.0,
+   "cpr_permute_global": 1.0,
+   "sir_mean": 0.9969571352972305
+  },
+  {
+   "variant": "M3only_instances+predicates",
+   "dim": 37,
+   "n_train_symbols": 30029,
+   "n_dev_symbols": 5669,
+   "top1": 0.600282236726054,
+   "top1_lo": 0.5833764367816092,
+   "top1_hi": 0.6150315877524055,
+   "top5": 0.8100194037749162,
+   "sir_sub_prims_k3_random": 0.9918856941259482,
+   "cpr_sub_prims_k3_random": 0.9979429914781075,
+   "sir_split_strokes_k2": 0.9948844593402717,
+   "cpr_split_strokes_k2": 0.9982368498383779,
+   "sir_reverse_all": 1.0,
+   "cpr_reverse_all": 1.0,
+   "sir_permute_global": 1.0,
+   "cpr_permute_global": 1.0,
+   "sir_mean": 0.996692538366555
+  },
+  {
+   "variant": "M4only_auto_templates",
+   "dim": 25,
+   "n_train_symbols": 30029,
+   "n_dev_symbols": 5669,
+   "top1": 0.6722526018698183,
+   "top1_lo": 0.6574233536168663,
+   "top1_hi": 0.6862295127150511,
+   "top5": 0.8892220850238137,
+   "sir_sub_prims_k3_random": 0.9894161227729759,
+   "cpr_sub_prims_k3_random": 0.9958016268695881,
+   "sir_split_strokes_k2": 0.9931204798024343,
+   "cpr_split_strokes_k2": 0.9965888218315403,
+   "sir_reverse_all": 1.0,
+   "cpr_reverse_all": 1.0,
+   "sir_permute_global": 1.0,
+   "cpr_permute_global": 1.0,
+   "sir_mean": 0.9956341506438525
+  }
+ ],
+ "concept_reuse": {
+  "Loop": {
+   "instances": 1008,
+   "instances_per_symbol": 0.177809137414006,
+   "n_classes_using(>=20% of their symbols)": 36,
+   "top_classes": [
+    "a",
+    "0",
+    "8",
+    "y",
+    "\\theta",
+    "d"
+   ]
+  },
+  "Stem": {
+   "instances": 936,
+   "instances_per_symbol": 0.165108484741577,
+   "n_classes_using(>=20% of their symbols)": 35,
+   "top_classes": [
+    "+",
+    "1",
+    "4",
+    ",",
+    "|",
+    "\\times"
+   ]
+  },
+  "Bar": {
+   "instances": 1582,
+   "instances_per_symbol": 0.27906156288587053,
+   "n_classes_using(>=20% of their symbols)": 33,
+   "top_classes": [
+    "-",
+    "=",
+    "+",
+    "5",
+    "t",
+    "f"
+   ]
+  },
+  "Arc": {
+   "instances": 1750,
+   "instances_per_symbol": 0.30869641912153817,
+   "n_classes_using(>=20% of their symbols)": 57,
+   "top_classes": [
+    "x",
+    "(",
+    ")",
+    "+",
+    "0",
+    "="
+   ]
+  },
+  "Bend": {
+   "instances": 3539,
+   "instances_per_symbol": 0.6242723584406421,
+   "n_classes_using(>=20% of their symbols)": 89,
+   "top_classes": [
+    "2",
+    "x",
+    "1",
+    "3",
+    "n",
+    "\\sqrt"
+   ]
+  },
+  "Dot": {
+   "instances": 79,
+   "instances_per_symbol": 0.013935438348915153,
+   "n_classes_using(>=20% of their symbols)": 6,
+   "top_classes": [
+    "i",
+    ".",
+    "j",
+    "\\sin",
+    "\\ldots",
+    "1"
+   ]
+  }
+ },
+ "instance_multiset_unchanged_under_perturbation": {
+  "sub_prims_k3_random": 0.9915328982183806,
+  "split_strokes_k2": 0.9934732757100018,
+  "reverse_all": 1.0,
+  "permute_global": 1.0
+ },
+ "auto_templates": {
+  "n": 24,
+  "prototype_usage_train": [
+   2027,
+   1234,
+   4416,
+   981,
+   616,
+   3686,
+   1587,
+   2542,
+   993,
+   1040,
+   1187,
+   1245,
+   987,
+   1191,
+   1603,
+   1741,
+   1948,
+   1465,
+   1693,
+   3128,
+   2405,
+   1246,
+   1371,
+   1380
+  ],
+  "descriptor": [
+   "cx",
+   "cy",
+   "chord_dx",
+   "chord_dy",
+   "length",
+   "bbox_w",
+   "bbox_h",
+   "turning/pi"
+  ],
+  "prototypes": [
+   [
+    -0.016,
+    0.001,
+    0.206,
+    0.214,
+    3.035,
+    0.862,
+    0.913,
+    2.665
+   ],
+   [
+    0.038,
+    -0.012,
+    0.198,
+    -0.667,
+    2.384,
+    0.557,
+    0.984,
+    3.165
+   ],
+   [
+    0.0,
+    0.008,
+    0.966,
+    -0.045,
+    1.004,
+    0.976,
+    0.097,
+    0.211
+   ],
+   [
+    0.11,
+    -0.026,
+    0.747,
+    0.199,
+    2.123,
+    0.829,
+    0.913,
+    1.63
+   ],
+   [
+    0.015,
+    0.066,
+    0.123,
+    0.054,
+    0.931,
+    0.303,
+    0.326,
+    2.097
+   ],
+   [
+    -0.002,
+    0.011,
+    0.097,
+    0.934,
+    1.053,
+    0.177,
+    0.953,
+    0.451
+   ],
+   [
+    0.021,
+    0.281,
+    0.823,
+    -0.037,
+    0.888,
+    0.833,
+    0.123,
+    0.241
+   ],
+   [
+    -0.006,
+    0.027,
+    0.237,
+    0.719,
+    2.187,
+    0.543,
+    0.989,
+    2.593
+   ],
+   [
+    0.019,
+    -0.381,
+    0.743,
+    -0.044,
+    0.802,
+    0.756,
+    0.109,
+    0.27
+   ],
+   [
+    -0.017,
+    0.227,
+    0.134,
+    0.049,
+    0.485,
+    0.172,
+    0.335,
+    0.462
+   ],
+   [
+    -0.166,
+    -0.053,
+    0.208,
+    0.313,
+    1.426,
+    0.513,
+    0.644,
+    1.558
+   ],
+   [
+    -0.032,
+    0.03,
+    0.654,
+    0.795,
+    1.332,
+    0.723,
+    0.852,
+    0.573
+   ],
+   [
+    0.001,
+    -0.334,
+    0.15,
+    0.04,
+    0.465,
+    0.222,
+    0.212,
+    0.639
+   ],
+   [
+    -0.01,
+    0.006,
+    0.705,
+    -0.863,
+    1.235,
+    0.721,
+    0.894,
+    0.392
+   ],
+   [
+    0.304,
+    0.062,
+    0.219,
+    0.211,
+    0.863,
+    0.311,
+    0.436,
+    1.453
+   ],
+   [
+    -0.043,
+    -0.164,
+    0.852,
+    -0.06,
+    0.978,
+    0.869,
+    0.162,
+    0.502
+   ],
+   [
+    -0.078,
+    0.001,
+    0.139,
+    -0.93,
+    1.08,
+    0.233,
+    0.951,
+    0.558
+   ],
+   [
+    -0.343,
+    0.012,
+    0.145,
+    -0.004,
+    0.752,
+    0.22,
+    0.483,
+    1.012
+   ],
+   [
+    0.098,
+    -0.05,
+    0.291,
+    0.688,
+    1.489,
+    0.455,
+    0.931,
+    1.063
+   ],
+   [
+    -0.08,
+    0.042,
+    0.826,
+    0.554,
+    2.347,
+    0.922,
+    0.868,
+    2.043
+   ],
+   [
+    0.064,
+    0.017,
+    0.136,
+    -0.933,
+    1.053,
+    0.209,
+    0.949,
+    0.44
+   ],
+   [
+    -0.035,
+    0.065,
+    0.283,
+    -0.766,
+    1.894,
+    0.53,
+    0.966,
+    2.014
+   ],
+   [
+    -0.038,
+    0.007,
+    0.805,
+    0.259,
+    2.891,
+    0.927,
+    0.753,
+    3.985
+   ],
+   [
+    -0.0,
+    0.008,
+    0.504,
+    -0.032,
+    0.537,
+    0.509,
+    0.094,
+    0.145
+   ]
+  ]
+ },
+ "M1_reference_from_v0.1_experiment_F(not re-run)": {
+  "val_top1_no_concepts": 0.8801,
+  "manual": 0.8741,
+  "auto": 0.8708,
+  "hybrid": 0.8571
+ },
+ "not_measured": [
+  "description length gain of M2-M4 (the v0.1 MDL is defined on qualitative programs, not on these instance features)",
+  "structure gain / compositional generalisation gain / candidate reduction at expression level (concept instances are not yet wired into the parser)"
+ ],
+ "meta": {
+  "git_commit": "7a7d72c9d09aa2c50129acfd779a7a52efaeb559",
+  "git_dirty": true,
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+  "cpu_count": 4,
+  "time": "2026-12-19 16:54:46",
+  "peak_rss_mb_self": 1198.796875,
+  "peak_rss_mb_children": 1198.796875
+ }
+}

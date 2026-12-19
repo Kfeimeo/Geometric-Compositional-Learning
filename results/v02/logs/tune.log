@@ -1,0 +1,15 @@
+start 0.27
+search.unexplained -8.0 0.27 reject
+search.unexplained -20.0 0.27 reject
+search.lambda_t 0.5 0.2733333333333333 accept
+search.lambda_t 1.0 0.2866666666666667 accept
+search.lambda_t 2.0 0.29 accept
+search.lambda_t 4.0 0.29 reject
+search.lambda_size 0.5 0.28 reject
+search.lambda_size 1.0 0.25333333333333335 reject
+search.lambda_size -0.5 0.29333333333333333 accept
+w_pair 0.25 0.2733333333333333 reject
+w_pair 1.0 0.30333333333333334 accept
+w_cls 0.5 0.30333333333333334 reject
+w_cls 2.0 0.2866666666666667 reject
+w_rel 0.5 0.2966666666666667 reject

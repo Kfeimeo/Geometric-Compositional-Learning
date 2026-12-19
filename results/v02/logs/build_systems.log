@@ -1,0 +1,8 @@
+trained v01 time4 3 s
+trained v01 time8 3 s
+trained inv:ITR time4 3 s
+trained inv:ITRD time4 4 s
+trained v01 spatial6 3 s
+trained inv:ITR spatial6 4 s
+trained inv:ITRD spatial6 5 s
+registered ['K0r', 'K1', 'K2', 'K2d', 'K3', 'K4', 'K4d']
