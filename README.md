@@ -94,6 +94,25 @@ python scripts/visualize.py
 * **规范形只在"模浮点舍入"意义下唯一**：真实数据上的不精确等价变体只有约 25% 的组被逐位合并。
 * 切分假设符号由时间连续的 ≤4 笔组成；评测指标自实现；每个实验单次运行、无置信区间。
 
+## GeoComp v0.2：分段不变性与潜在组合
+
+v0.2 是在 v0.1 之上的**增量**研究（v0.1 的代码、模型与 `results/` 下的原始结果保持不变，作为对照组；v0.1 对应 commit `7a7d72c`）。
+问题：同一份几何墨迹，被人为切成不同的图元 / 笔画 / 符号分组时，识别结果是否不变？
+
+- 新代码：`src/geonesy/v02/`（精确 Slice 与积分节点 `geom.py`、扰动库 `perturb.py`、不变特征 `features2.py`、
+  空间候选与 K-best 覆盖搜索 `latent.py`、联合系统 `system.py`、逆向约束 `inverse.py`、泛型布局 `layout.py`、
+  概念实例 `concepts2.py`、重建能量 `recon.py`）
+- 实验脚本：`experiments/v02/`；一键复现：`bash scripts/run_v02.sh all`（或 `baseline|audit|H|I|J|K|L|M|figures|report|tests` 单步，结果有缓存、可断点续跑）
+- 结果：`results/v02/`（`report.html` 是离线报告，`summary.csv/json` 是汇总，`figures/` 15 张图，`cases/` A–G 案例）
+- 文档：[`docs/v02_findings.md`](docs/v02_findings.md)（**结论与 Q1–Q17 的回答，先读这个**）、
+  [`docs/segmentation_invariance.md`](docs/segmentation_invariance.md)（定义与定理）、
+  [`docs/latent_segmentation.md`](docs/latent_segmentation.md)、[`docs/joint_parsing.md`](docs/joint_parsing.md)、
+  [`docs/inverse_feedback.md`](docs/inverse_feedback.md)、[`docs/v02_experimental_protocol.md`](docs/v02_experimental_protocol.md)
+
+一句话结论：v0.1 对分段高度敏感（把每一笔对半切开、几何完全不变，表达式率从 20.9% 掉到 2.0%）；
+换成线积分/拓扑/区域特征后，孤立符号的分段不变性从 0.76 升到 0.999 而准确率几乎不变；
+但整式准确率没有显著提升（开发集 20.9% → 22.5%–22.9%，在置信区间内），瓶颈转移到了局部打分与搜索排序。
+
 ## 文档
 
 | 文件 | 内容 |

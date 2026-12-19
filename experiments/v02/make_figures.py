@@ -13,7 +13,8 @@ plt.rcParams.update({"font.size": 10, "axes.edgecolor": GRID, "axes.labelcolor":
                      "axes.axisbelow": True, "legend.frameon": False, "figure.dpi": 130, "savefig.bbox": "tight", "axes.titlesize": 11,
                      "axes.titleweight": "bold", "axes.titlelocation": "left", "lines.linewidth": 2, "lines.markersize": 6})
 FIG = out_dir("figures")
-BEST = sys.argv[1] if len(sys.argv) > 1 else "K2d"
+BEST = sys.argv[1] if len(sys.argv) > 1 else "K2dw_t"
+OTHERS = sys.argv[2:] or ["K7_K4d", "K4"]
 
 
 def J(p):
@@ -38,7 +39,7 @@ def fl(x):
 
 
 H = hsum("v01")
-HQ = {s: hsum(f"{s}_quick") for s in (BEST, "K4w_t")}
+HQ = {s: hsum(f"{s}_quick") for s in [BEST] + OTHERS}
 HQ = {k: v for k, v in HQ.items() if v}
 
 # ---- 1-3: number of pieces vs accuracy / SIR / CPR
@@ -66,7 +67,7 @@ if H:
     # ---- 4: order permutation strength
     names = [("identity", "original"), ("H5_permute_adjacent", "one adjacent\nswap"), ("H5_permute_dots_bars_last", "dots/bars\nlast"),
              ("H5_permute_local", "local shuffle\n(window 3)"), ("H5_permute_global", "global\nshuffle")]
-    fig, ax = plt.subplots(figsize=(6.6, 3.6))
+    fig, ax = plt.subplots(figsize=(7.6, 3.6))
     allsys = [("v0.1", H)] + list(HQ.items())
     w = 0.8 / len(allsys)
     for si, (sn, hs) in enumerate(allsys):
@@ -74,9 +75,11 @@ if H:
         ys = [fl(hs[v]["acc"]) for v, _ in names if v in hs]
         ax.bar(xs, ys, w * 0.92, color=C[si], label=sn)
         for x, y in zip(xs, ys):
-            ax.text(x, y + 0.004, f"{y:.2f}", ha="center", fontsize=8, color=INK)
+            ax.text(x, y + 0.004, f"{y:.2f}", ha="center", fontsize=6.5, color=INK)
     ax.set_xticks([i + w * (len(allsys) - 1) / 2 for i in range(len(names))]); ax.set_xticklabels([n for _, n in names], fontsize=8)
-    ax.set_ylabel("expression rate"); ax.set_title("Stroke-order permutation strength vs accuracy (geometry unchanged)"); ax.legend(fontsize=8)
+    ax.set_ylabel("expression rate"); ax.set_title("Stroke-order permutation strength vs accuracy (geometry unchanged)")
+    ax.legend(fontsize=8, loc="center left", bbox_to_anchor=(1.0, 0.5)); ax.set_ylim(0, 0.27)
+    ax.text(0.0, -0.3, "v0.2 systems were run on the reduced variant set (no adjacent-swap / local-shuffle runs).", transform=ax.transAxes, fontsize=7.5, color=MUTED)
     save(fig, "fig04_order_vs_accuracy.png")
 
 # ---- 5: geometric error vs P(prediction changes)
@@ -170,16 +173,22 @@ if K:
     ax.set_xlabel("expression rate on the dev set (95 % bootstrap CI; orange = v0.1)"); ax.set_title("Model matrix (Experiment K), n=555")
     save(fig, "fig10_model_matrix.png")
     fig, ax = plt.subplots(figsize=(6.2, 3.8))
+    LAB = {"K0": (5, 3), "K1": (5, -9), "K2": (5, -9), "K2d": (5, 3), "K3": (5, 3), "K4": (-18, 3), "K4d": (-22, 6), "K2dw_t": (5, -11), "K7_K4d": (-8, 9),
+           "K8_K4d": (5, 3), "K4dw_t": (5, 3), "K4w": (5, 3), "K3w": (5, 3), "K5_K4d_k1": (5, -10)}
     for r in rows:
-        ax.plot(r["seconds_median"] * 1e3, r["expression_rate"], "o", color=C[1] if r["system"] == "K0" else C[0], mec="white", mew=1, ms=8)
-        ax.annotate(r["system"], (r["seconds_median"] * 1e3, r["expression_rate"]), textcoords="offset points", xytext=(5, 3), fontsize=7, color=INK)
+        lab = r["system"] in LAB
+        ax.plot(r["seconds_median"] * 1e3, r["expression_rate"], "o", color=C[1] if r["system"] == "K0" else (C[0] if lab else "#b8b8b8"), mec="white", mew=1, ms=8 if lab else 6,
+                zorder=3 if lab else 2)
+        if lab:
+            ax.annotate(r["system"], (r["seconds_median"] * 1e3, r["expression_rate"]), textcoords="offset points", xytext=LAB[r["system"]], fontsize=7.5, color=INK)
+    ax.text(0.0, -0.27, "Grey: the remaining configurations (all rows in experiment_k_*.csv). 95% CI half-width of each point is about 0.034.", transform=ax.transAxes, fontsize=7.5, color=MUTED)
     ax.set_xscale("log"); ax.set_xlabel("median recognition time per expression [ms] (primitive fitting excluded)"); ax.set_ylabel("expression rate (dev)")
     ax.set_title("Runtime vs accuracy")
     save(fig, "fig12_runtime_vs_accuracy.png")
     # 11: length vs accuracy
     bins = [(1, 5), (6, 10), (11, 20), (21, 999)]
     fig, ax = plt.subplots(figsize=(6.0, 3.5))
-    shown = [s for s in ("K0", BEST, "K4w_t") if (OUT / f"experiment_k/per_expression_{s}_{DEV_SUBSET}.csv.gz").exists()]
+    shown = [s for s in ["K0", BEST] + OTHERS if (OUT / f"experiment_k/per_expression_{s}_{DEV_SUBSET}.csv.gz").exists()]
     for si, s in enumerate(shown):
         per = read_rows(OUT / f"experiment_k/per_expression_{s}_{DEV_SUBSET}.csv.gz")
         ys = [np.mean([int(r["correct"]) for r in per if a <= int(r["n_gt_symbols"]) <= b]) for a, b in bins]

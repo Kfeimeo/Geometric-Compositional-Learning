@@ -17,7 +17,7 @@ MAXS = 16                                     # keep the drawings legible
 
 
 def latex_of(c):
-    from geonesy.grammar.slt import lnode_to_slt, to_latex
+    from geonesy.grammar.rules import lnode_to_slt, to_latex
     return to_latex(lnode_to_slt(c["parser"].to_lnode(c["node"])))
 
 
@@ -41,8 +41,8 @@ def draw(ax, es, groups, title, labels=None, unexplained=()):
             for p in s.prims:
                 P = dense(p.kind, p.params, 25) if p.kind else np.array([p.pts[0]])
                 ax.plot(P[:, 0], -P[:, 1], color="#b0b0b0", lw=1.4, ls="--")
-    ax.set_title(title, fontsize=9, loc="left", color=INK)
-    ax.set_aspect("equal"); ax.axis("off")
+    ax.set_title(title, fontsize=9, loc="left", color=INK, pad=16)
+    ax.set_aspect("equal"); ax.margins(0.04, 0.22); ax.axis("off")
 
 
 def gt_latex(it):
@@ -59,7 +59,7 @@ def rec_info(r):
 
 
 def two_panel(name, es_a, ga, la, ta, es_b, gb, lb, tb):
-    fig, axs = plt.subplots(2, 1, figsize=(8, 4.6))
+    fig, axs = plt.subplots(2, 1, figsize=(8, 5.4), gridspec_kw={'hspace': 0.55})
     draw(axs[0], es_a, ga, ta, la); draw(axs[1], es_b, gb, tb, lb)
     fig.savefig(OD / name, dpi=130, bbox_inches="tight"); plt.close(fig)
 
@@ -121,6 +121,34 @@ if __name__ == "__main__":
                 system=BEST, differing_supports=[list(d) for d in diff], result=rec_info(rr))
             break
 
+    if not any(c["case"] == "B" for c in cases):
+        # no natural instance exists (0 of the correct dev expressions use a grouping different from the annotation);
+        # show the controlled version instead: every stroke cut in two (exact geometry), prediction still correct.
+        hs = "K2dw_t"
+        hp = OUT / f"experiment_h/per_expression_{hs}_quick.csv.gz"
+        n_nat = sum(r["correct"] == "1" and r["seg_correct"] == "0" for r in PB.values())
+        done = False
+        if hp.exists():
+            hsys = get_system(hs)
+            for r in read_rows(hp):
+                if r["variant"] == "H2_split_exact_k2" and r["correct"] == "1" and short(r["stem"]):
+                    k = idx[r["stem"]]; es = summ[k]
+                    v = exp_h.make_variant("H2_split_exact_k2", es, gt[k], items[k].inkml, stable_seed(0, r["stem"], "H2_split_exact_k2"))
+                    r0, r1 = hsys.recognize_summary(es), hsys.recognize_summary(v.es)
+                    png = f"case_B_{r['stem']}.png"
+                    two_panel(png, es, pg(r0), pl(r0), f"B  original {len(es.strokes)} strokes - {hs}: {r0.latex}",
+                              v.es, pg(r1), pl(r1), f"B  every stroke cut in two ({len(v.es.strokes)} strokes, same centerline) - {hs}: {r1.latex}   (still exact)")
+                    add("B", "Different stroke segmentation, formula still correct (controlled)", r["stem"], png,
+                        f"No natural instance exists: among the correct dev predictions of {BEST}, {n_nat} use a stroke grouping that differs from the annotation. "
+                        "The controlled counterpart is shown: the writer's strokes are replaced by twice as many strokes with identical geometry; the system groups "
+                        "the pieces back into the same symbols because its symbol features are additive line integrals over the support.",
+                        system=hs, natural_instances=n_nat, before=rec_info(r0), after=rec_info(r1))
+                    done = True
+                    break
+        if not done:
+            cases.append({"case": "B", "title": "Grouping differs from the annotation, formula still correct", "sample_id": None, "figure": None,
+                          "failure_reason": f"No instance: {n_nat} of the correct dev predictions of {BEST} use a grouping different from the annotation."})
+
     # ---- C: correct segmentation exists in the 100-best list but outside the beam (v0.1 space)
     I = read_rows(OUT / "experiment_i/per_expression.csv.gz")
     k0r = get_system("K0r")
@@ -166,24 +194,27 @@ if __name__ == "__main__":
     inv = get_system(INV); base = get_system(BASE)
     for cid, a, b, title in (("E", "0", "1", "High-level parse corrects the low-level segmentation"), ("F", "1", "0", "High-level constraint introduces an error")):
         done = False
-        for stem, r in PI.items():
-            if PA[stem]["correct"] == a and r["correct"] == b and int(float(r.get("inv_accepted") or 0)) > 0 and short(stem):
+        chg = lambda r: int(float(r.get("inv_accepted") or 0)) + int(float(r.get("fm_accepted") or 0)) > 0
+        hasinv = lambda r: int(float(r.get("inv_accepted") or 0)) > 0
+        order = sorted(PI.items(), key=lambda x: (not hasinv(x[1]), not short(x[0])))     # accepted unapply first, then short ones (stable)
+        for stem, r in order:
+            if PA[stem]["correct"] == a and r["correct"] == b and chg(r):
                 k = idx[stem]; es = summ[k]
                 r0 = base.recognize_summary(es); r1 = inv.recognize_summary(es, trace=True)
                 r1.stats.pop("all", None); r1.stats.pop("pool", None)
                 log = [{k_: (v if isinstance(v, (int, float, str, bool, type(None))) else str(v)) for k_, v in e.items()} for e in r1.stats.get("inverse", [])]
                 png = f"case_{cid}_{stem}.png"
                 two_panel(png, es, pg(r0), pl(r0), f"{cid}  before inverse feedback ({BASE}): {r0.latex}", es, pg(r1), pl(r1), f"{cid}  after unapply-constrained re-search ({INV}): {r1.latex}")
-                acc = [e for e in log if e.get("accepted")]
+                acc = [e for e in log if e.get("accepted")] or [{"why": f"forced-candidate move accepted ({r1.stats.get('forced_moves')}); no unapply constraint was accepted"}]
                 add(cid, title, stem, png,
-                    ("A high-level production was inverted into a constraint on its child supports (" + "; ".join(str(e.get("why")) for e in acc) +
-                     "); the constrained re-search produced a cover with better TOTAL energy that is " + ("correct." if cid == "E" else "wrong - the unapply hypothesis was false for this ink.")),
+                    ("High-level feedback changed the low-level grouping (" + "; ".join(str(e.get("why")) for e in acc) +
+                     "); the constrained re-search produced a cover with better TOTAL energy that is " + ("correct." if cid == "E" else "wrong - the locally better-scoring grouping was not the intended one.")),
                     system=INV, inverse_log=log, before=rec_info(r0), after=rec_info(r1))
                 done = True
                 break
         if not done:
             cases.append({"case": cid, "title": title, "sample_id": None, "figure": None,
-                          "failure_reason": f"No short development expression where {INV} changed correctness {a}->{b} relative to {BASE} with an accepted inverse constraint "
+                          "failure_reason": f"No short development expression where {INV} changed correctness {a}->{b} relative to {BASE} with an accepted feedback move "
                                             f"(counts over all {len(PI)} expressions: {sum(PA[s]['correct'] == a and PI[s]['correct'] == b for s in PI)})."})
             print("[case]", cid, "none", flush=True)
 

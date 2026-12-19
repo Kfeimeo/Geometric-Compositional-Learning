@@ -113,7 +113,7 @@ if __name__ == "__main__":
     A(fig(13, "Figure 13 - invariance vs discriminability"))
     A("<h2>6. Experiment K - system matrix</h2>")
     for sub, rr in K.items():
-        A(f"<h3>{html.escape(sub)}</h3>")
+        A(f"<h3>{html.escape(sub)}" + (" - single held-out run after all decisions were fixed on the dev subset" if "test" in sub else " - development subset") + "</h3>")
         A(table(sorted(rr, key=lambda r: r["system"]), ["system", "derived_from", "changes", "n_evaluable", "expression_rate", "expression_rate_lo", "expression_rate_hi", "delta_vs_K0", "delta_lo", "delta_hi",
                     "structure_rate", "seg_f1", "symbol_recall(seg+label)", "cand_recall", "oracle_expr_recall(parsed candidates)", "mean_candidates", "candidate_pruning_events_mean",
                     "seconds_median", "seconds_p90", "seconds_p95", "peak_rss_mb_children", "inv_accepted", "fm_accepted"]))
@@ -131,18 +131,18 @@ if __name__ == "__main__":
         A(table(final["rows"], [c for c in ("system", "subset", "n_evaluable", "expression_rate", "expression_rate_lo", "expression_rate_hi", "delta_vs_K0", "delta_lo", "delta_hi", "structure_rate", "seg_f1", "seconds_median") if any(c in r for r in final["rows"])]))
         if final.get("note"):
             A(f"<p>{html.escape(final['note'])}</p>")
-    A("<h2>8. Experiment L - generic layout and unseen compositions</h2>")
+    A("<h2>7. Experiment L - generic layout and unseen compositions</h2>")
     if L:
         A(f"<p>{html.escape(str(L.get('note', '')))}</p>")
         A(table(read_rows(OUT / "experiment_l/experiment_l.csv"), ["split", "training", "model", "mode", "n", "expr_rate", "lo", "hi", "heldout_edge_recall"]))
         A(f"<details><summary>split definitions and support counts</summary><pre>{html.escape(json.dumps(L.get('splits'), indent=1)[:5000])}</pre></details>")
     A(fig(15, "Figure 15 - unseen compositions"))
-    A("<h2>9. Experiment M - abstract concepts</h2>")
+    A("<h2>8. Experiment M - abstract concepts</h2>")
     if M:
         mr = read_rows(OUT / "experiment_m/experiment_m.csv")
         A(table(mr, list(mr[0].keys())))
         A(f"<details><summary>details</summary><pre>{html.escape(json.dumps({k: v for k, v in M.items() if k not in ('rows', 'meta')}, indent=1)[:5000])}</pre></details>")
-    A("<h2>10. Case studies</h2>")
+    A("<h2>9. Case studies</h2>")
     for c in (cases or {}).get("cases", []):
         A(f"<h3>Case {c['case']} - {html.escape(c['title'])}</h3><p>sample <code>{html.escape(str(c['sample_id']))}</code>; ground truth <code>{html.escape(c.get('ground_truth_latex', ''))}</code></p>")
         A(f"<p>{html.escape(c['failure_reason'])}</p>")

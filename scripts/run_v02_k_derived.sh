@@ -3,9 +3,12 @@
 # BASE_T = tuned time-contiguous system, BASE_S = tuned spatial system (both produced by tune.py below).
 set -euo pipefail
 cd "$(dirname "$0")/../experiments/v02"
-for b in K4dw K4w K2dw K2d; do python tune.py "$b" "${b}_t"; done
-python exp_k.py eval --systems K4dw_t K4w_t K2dw_t K2d_t
-BASE_T=${BASE_T:-K2d_t}; BASE_S=${BASE_S:-K4dw_t}
+if [ "${SKIP_TUNE:-0}" != 1 ]; then
+  for b in K4dw K4w K2dw K2d; do python tune.py "$b" "${b}_t"; done
+  python exp_k.py eval --systems K4dw_t K4w_t K2dw_t K2d_t
+fi
+# chosen on the dev subset: best time-contiguous system and best spatial system (see docs/v02_findings.md)
+BASE_T=${BASE_T:-K2dw_t}; BASE_S=${BASE_S:-K4d}
 for B in $BASE_T $BASE_S; do
   python exp_k.py derive "K5_${B}_k1"  --from "$B" --set search.top_k=1
   python exp_k.py derive "K5_${B}_k10" --from "$B" --set search.top_k=10

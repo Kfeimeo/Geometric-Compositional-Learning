@@ -1,0 +1,12 @@
+0 17 15
+100 1791 209
+200 3550 364
+300 5318 724
+/home/user/Geometric-Compositional-Learning/experiments/v02/exp_h.py:156: RuntimeWarning: invalid value encountered in scalar subtract
+  lp[gi, list(cls).index(groups[gi][0])] - lp0[gi, list(cls).index(groups[gi][0])])
+400 7081 1132
+500 8848 1640
+[saved results/v02/experiment_h/per_expression_K4_quick.csv.gz: 9800 rows]
+[saved results/v02/experiment_h/per_symbol_K4_quick.csv.gz: 90704 rows]
+[saved results/v02/experiment_h/summary_K4_quick.csv: 15 rows]
+[saved results/v02/experiment_h/summary_K4_quick.json]
