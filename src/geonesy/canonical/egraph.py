@@ -157,21 +157,32 @@ class EGraph:
         fired = {}
         for it in range(1, limits.max_iters + 1):
             additions = []
+            over = None                                  # limits are enforced INSIDE an iteration as well
             for cid, nodes in list(self.classes.items()):
                 for n in list(nodes):
                     for name, fn in rules:
                         for term in fn(self, cid, n) or ():
                             additions.append((name, cid, term))
+                if time.perf_counter() - t0 > limits.max_seconds:
+                    over = "time limit"
+                    break
             changed = False
-            for name, cid, term in additions:
+            for k, (name, cid, term) in enumerate(additions):
                 before = len(self.parent)
                 new = self.add_term(term)
                 if self.union(cid, new, name) or len(self.parent) != before:
                     changed = True
                     fired[name] = fired.get(name, 0) + 1
                 if len(self.hashcons) > limits.max_memory_nodes:
+                    over = "memory limit"
+                    break
+                if k % 64 == 0 and time.perf_counter() - t0 > limits.max_seconds:
+                    over = "time limit"
                     break
             self.rebuild()
+            if over:
+                stop = over
+                break
             if not changed:
                 break
             if self.n_nodes > limits.max_nodes:

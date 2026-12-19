@@ -48,6 +48,15 @@ def partial_length(curve, a: float, b: float, panels: int = 32) -> float:
     """Arc length of the centerline between parameters a <= b."""
     if b <= a:
         return 0.0
+    if hasattr(curve, "breakpoints"):          # piecewise curve: integrate smooth pieces separately
+        cuts = [float(c) for c in np.asarray(curve.breakpoints()) if a < c < b]
+        if cuts:
+            knots = [a, *cuts, b]
+            return float(sum(_smooth_length(curve, knots[i], knots[i + 1], panels) for i in range(len(knots) - 1)))
+    return _smooth_length(curve, a, b, panels)
+
+
+def _smooth_length(curve, a: float, b: float, panels: int) -> float:
     edges = np.linspace(a, b, panels + 1)
     mid, half = (edges[1:] + edges[:-1]) / 2, (edges[1:] - edges[:-1]) / 2
     ts = mid[:, None] + half[:, None] * _GL_X[None, :]

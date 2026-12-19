@@ -43,19 +43,28 @@ def _find_redex(e: Expr, rules, maxlevel: int, under_slice: bool, normal: set, p
 
 def normalize(e: Expr, level: str = "param", rules: Optional[Iterable[Rule]] = None,
               max_steps: int = 100000) -> tuple[Expr, Provenance]:
-    rules = list(ALL_RULES if rules is None else rules)
+    # Strategy: two phases.  Phase 1 applies the purely algebraic rules to a
+    # fixpoint (so that e.g. T^-1 o T is composed -- and cancels exactly --
+    # BEFORE either transform is pushed into leaf parameters, which would
+    # round twice).  Phase 2 applies all rules.  Both phases share one history.
+    phases = [list(ALGEBRAIC), list(ALL_RULES)] if rules is None else [list(rules)]
     maxlevel = LEVELS[level]
     prov = Provenance()
-    normal: set = set()
     cur = e
-    for _ in range(max_steps):
-        hit = _find_redex(cur, rules, maxlevel, False, normal)
-        if hit is None:
-            return cur, prov
-        path, rule, new = hit
-        prov.steps.append(Step(rule.name, rule.level, path, cur.at(path), new))
-        cur = cur.replace_at(path, new)
-    raise RuntimeError("normalisation did not terminate within max_steps")
+    steps = 0
+    for prules in phases:
+        normal: set = set()
+        while True:
+            hit = _find_redex(cur, prules, maxlevel, False, normal)
+            if hit is None:
+                break
+            path, rule, new = hit
+            prov.steps.append(Step(rule.name, rule.level, path, cur.at(path), new))
+            cur = cur.replace_at(path, new)
+            steps += 1
+            if steps > max_steps:
+                raise RuntimeError("normalisation did not terminate within max_steps")
+    return cur, prov
 
 
 def N(e: Expr, level: str = "param") -> Expr:

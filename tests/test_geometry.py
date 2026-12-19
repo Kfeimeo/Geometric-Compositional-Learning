@@ -180,7 +180,10 @@ def test_radius_nonnegative(r0, r1, r2, t, a, b):
           PiecewiseRadius((0, 0.4, 1), (LinearRadius(r0, r1), ConstantRadius(r2)))]
     for r in rs:
         assert r(t) >= 0 and np.all(r(np.linspace(0, 1, 33)) >= 0)
-        assert r.reverse()(t) == pytest.approx(r(1 - t), abs=1e-12)
+        # Rev turns a right-continuous jump into a left-continuous one: at the (finitely many)
+        # jump points the two sides legitimately differ (docs/mathematics.md section 2).
+        if not (isinstance(r, PiecewiseRadius) and abs((1 - t) - 0.4) < 1e-9):
+            assert r.reverse()(t) == pytest.approx(r(1 - t), abs=1e-12)
         assert r.scale(-2.0)(t) == pytest.approx(2 * r(t), abs=1e-12)
         if b > a:
             assert r.slice(a, b)(t) == pytest.approx(r(a + (b - a) * t), abs=1e-9)

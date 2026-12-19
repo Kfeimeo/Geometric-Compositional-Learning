@@ -1,0 +1,19 @@
+2026-12-19 07:28:27,347 phase 2 done: {'phase': 2, 'n_examples': 183692, 'skipped_expr': 0, 'n_components': 1486, 'n_classes': 102, 'dim': 110, 'seconds': 51.53062295913696}
+2026-12-19 07:28:43,220 phase 3 done: {'phase': 3, 'n_role_samples': 127801, 'expressions_used': 11443, 'skipped': {'unaligned symbols': 541, 'lg issues': 40}, 'seconds': 15.871873140335083}
+2026-12-19 07:29:28,414 proposal unexplained=-4.0 -> 0.1600 (reject)
+2026-12-19 07:29:35,243 proposal unexplained=-14.0 -> 0.1633 (accept)
+2026-12-19 07:29:41,730 proposal bias1=-1.0 -> 0.1633 (reject)
+2026-12-19 07:29:48,370 proposal bias1=1.0 -> 0.1500 (reject)
+2026-12-19 07:29:55,489 proposal bias1=2.0 -> 0.1400 (reject)
+2026-12-19 07:30:02,413 proposal w_pair=0.5 -> 0.1700 (accept)
+2026-12-19 07:30:09,035 proposal w_pair=2.0 -> 0.1600 (reject)
+2026-12-19 07:30:15,589 proposal w_pair=3.0 -> 0.1533 (reject)
+2026-12-19 07:30:21,693 proposal w_lm=0.0 -> 0.1500 (reject)
+2026-12-19 07:30:28,252 proposal w_lm=0.5 -> 0.1567 (reject)
+2026-12-19 07:30:36,323 proposal w_lm=2.0 -> 0.1767 (accept)
+2026-12-19 07:30:43,217 proposal w_rel=0.5 -> 0.1733 (reject)
+2026-12-19 07:30:50,839 proposal w_rel=2.0 -> 0.1867 (accept)
+2026-12-19 07:30:57,522 proposal w_cls=0.5 -> 0.1900 (accept)
+2026-12-19 07:31:04,197 proposal w_cls=1.0 -> 0.1867 (reject)
+2026-12-19 07:31:12,190 proposal w_cls=2.0 -> 0.1700 (reject)
+saved results/model.pkl in 430s

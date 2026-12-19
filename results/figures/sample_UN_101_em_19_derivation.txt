@@ -1,0 +1,78 @@
+total=-8.75 = seg -5.96 + 0.5*cls -0.29 + 2.0*rel -1.33; unexplained strokes=[]
+Row[head='L' strokes=[0] sym_logp=0.00 subtree_score=-1.33]
+  --Sub--> (role logp of head 't': -0.01)
+    Row[head='t' strokes=[1, 2] sym_logp=-0.00 subtree_score=0.00]
+  --Right--> (role logp of head '(': -0.00)
+    Row[head='(' strokes=[3] sym_logp=0.00 subtree_score=-1.32]
+      --Right--> (role logp of head 'd': -0.00)
+        Row[head='d' strokes=[4] sym_logp=0.00 subtree_score=-1.32]
+          --Right--> (role logp of head 'x': -0.02)
+            Row[head='x' strokes=[5, 6] sym_logp=0.00 subtree_score=-1.30]
+              --Sup--> (role logp of head '\\mu': -0.00)
+                Row[head='\\mu' strokes=[7] sym_logp=0.00 subtree_score=0.00]
+              --Right--> (role logp of head 'e': -0.00)
+                Row[head='e' strokes=[8] sym_logp=-0.00 subtree_score=-1.29]
+                  --Sup--> (role logp of head 'a': -0.00)
+                    Row[head='a' strokes=[9] sym_logp=0.00 subtree_score=0.00]
+                  --Sub--> (role logp of head '\\mu': -0.38)
+                    Row[head='\\mu' strokes=[10] sym_logp=-0.00 subtree_score=0.00]
+                  --Right--> (role logp of head '(': -0.00)
+                    Row[head='(' strokes=[11] sym_logp=-0.00 subtree_score=-0.92]
+                      --Right--> (role logp of head 'x': -0.00)
+                        Row[head='x' strokes=[12, 13] sym_logp=0.00 subtree_score=-0.92]
+                          --Right--> (role logp of head ')': -0.00)
+                            Row[head=')' strokes=[14] sym_logp=-0.00 subtree_score=-0.92]
+                              --Right--> (role logp of head ')': -0.00)
+                                Row[head=')' strokes=[15] sym_logp=-0.00 subtree_score=-0.92]
+                                  --Right--> (role logp of head '=': -0.00)
+                                    Row[head='=' strokes=[16, 17] sym_logp=0.00 subtree_score=-0.91]
+                                      --Right--> (role logp of head 'L': -0.00)
+                                        Row[head='L' strokes=[18] sym_logp=-0.00 subtree_score=-0.91]
+                                          --Sub--> (role logp of head 't': -0.02)
+                                            Row[head='t' strokes=[19, 20] sym_logp=0.00 subtree_score=0.00]
+                                          --Right--> (role logp of head '(': -0.00)
+                                            Row[head='(' strokes=[21] sym_logp=-0.00 subtree_score=-0.90]
+                                              --Right--> (role logp of head 'd': -0.00)
+                                                Row[head='d' strokes=[22] sym_logp=0.00 subtree_score=-0.90]
+                                                  --Right--> (role logp of head 'x': -0.03)
+                                                    Row[head='x' strokes=[23, 24] sym_logp=0.00 subtree_score=-0.86]
+                                                      --Sup--> (role logp of head '\\mu': -0.00)
+                                                        Row[head='\\mu' strokes=[25] sym_logp=-0.00 subtree_score=0.00]
+                                                      --Right--> (role logp of head ')': -0.00)
+                                                        Row[head=')' strokes=[26] sym_logp=-0.29 subtree_score=-0.86]
+                                                          --Right--> (role logp of head 'e': -0.03)
+                                                            Row[head='e' strokes=[27] sym_logp=-0.00 subtree_score=-0.84]
+                                                              --Sup--> (role logp of head 'a': -0.00)
+                                                                Row[head='a' strokes=[28] sym_logp=0.00 subtree_score=0.00]
+                                                              --Sub--> (role logp of head '\\mu': -0.19)
+                                                                Row[head='\\mu' strokes=[29] sym_logp=0.00 subtree_score=0.00]
+                                                              --Right--> (role logp of head '(': -0.00)
+                                                                Row[head='(' strokes=[30] sym_logp=0.00 subtree_score=-0.65]
+                                                                  --Right--> (role logp of head 'x': -0.00)
+                                                                    Row[head='x' strokes=[31, 32] sym_logp=0.00 subtree_score=-0.65]
+                                                                      --Right--> (role logp of head ')': -0.00)
+                                                                        Row[head=')' strokes=[33] sym_logp=-0.00 subtree_score=-0.65]
+                                                                          --Right--> (role logp of head '+': -0.00)
+                                                                            Row[head='+' strokes=[34, 35] sym_logp=0.00 subtree_score=-0.65]
+                                                                              --Right--> (role logp of head 'd': -0.00)
+                                                                                Row[head='d' strokes=[36] sym_logp=0.00 subtree_score=-0.65]
+                                                                                  --Right--> (role logp of head 'x': -0.01)
+                                                                                    Row[head='x' strokes=[37, 38] sym_logp=0.00 subtree_score=-0.64]
+                                                                                      --Sup--> (role logp of head '\\mu': -0.00)
+                                                                                        Row[head='\\mu' strokes=[39] sym_logp=0.00 subtree_score=0.00]
+                                                                                      --Right--> (role logp of head 'L': -0.00)
+                                                                                        Row[head='L' strokes=[40] sym_logp=0.00 subtree_score=-0.64]
+                                                                                          --Sub--> (role logp of head 't': -0.02)
+                                                                                            Row[head='t' strokes=[41, 42] sym_logp=0.00 subtree_score=0.00]
+                                                                                          --Right--> (role logp of head 'e': -0.13)
+                                                                                            Row[head='e' strokes=[43] sym_logp=0.00 subtree_score=-0.50]
+                                                                                              --Right--> (role logp of head '\\mu': -0.43)
+                                                                                                Row[head='\\mu' strokes=[45] sym_logp=-0.00 subtree_score=-0.06]
+                                                                                                  --Sup--> (role logp of head 'a': -0.00)
+                                                                                                    Row[head='a' strokes=[44] sym_logp=-0.00 subtree_score=0.00]
+                                                                                                  --Right--> (role logp of head '(': -0.06)
+                                                                                                    Row[head='(' strokes=[46] sym_logp=-0.00 subtree_score=-0.00]
+                                                                                                      --Right--> (role logp of head 'x': -0.00)
+                                                                                                        Row[head='x' strokes=[47, 48] sym_logp=0.00 subtree_score=0.00]
+                                                                                                          --Right--> (role logp of head ')': 0.00)
+                                                                                                            Row[head=')' strokes=[49] sym_logp=-0.00 subtree_score=0.00]

@@ -1,0 +1,14 @@
+total=-9.47 = seg -0.52 + 0.5*cls -14.89 + 2.0*rel -0.75; unexplained strokes=[]
+Row[head='-' strokes=[0] sym_logp=0.00 subtree_score=-0.75]
+  --Below--> (role logp of head '2': -0.00)
+    Row[head='2' strokes=[1] sym_logp=-9.69 subtree_score=-0.06]
+      --Sub--> (role logp of head 'i': -0.01)
+        Row[head='i' strokes=[2, 3] sym_logp=0.00 subtree_score=0.00]
+      --Right--> (role logp of head 'v': -0.00)
+        Row[head='v' strokes=[4] sym_logp=-5.20 subtree_score=-0.05]
+          --Sub--> (role logp of head 'i': -0.05)
+            Row[head='i' strokes=[5, 6] sym_logp=0.00 subtree_score=0.00]
+  --Right--> (role logp of head 'F': -0.00)
+    Row[head='F' strokes=[7, 8] sym_logp=-0.00 subtree_score=-0.00]
+      --Sup--> (role logp of head 'i': -0.00)
+        Row[head='i' strokes=[9, 10] sym_logp=0.00 subtree_score=0.00]

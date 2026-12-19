@@ -1,0 +1,22 @@
+total=-2.07 = seg -0.14 + 0.5*cls -3.85 + 2.0*rel -0.00; unexplained strokes=[]
+Row[head='(' strokes=[0] sym_logp=-0.00 subtree_score=-0.00]
+  --Right--> (role logp of head 'n': -0.00)
+    Row[head='n' strokes=[1] sym_logp=0.00 subtree_score=-0.00]
+      --Right--> (role logp of head '+': -0.00)
+        Row[head='+' strokes=[2, 3] sym_logp=-0.00 subtree_score=-0.00]
+          --Right--> (role logp of head '1': -0.00)
+            Row[head='1' strokes=[4] sym_logp=-0.00 subtree_score=-0.00]
+              --Right--> (role logp of head ')': -0.00)
+                Row[head=')' strokes=[5] sym_logp=-0.02 subtree_score=-0.00]
+                  --Right--> (role logp of head '\\times': -0.00)
+                    Row[head='\\times' strokes=[6, 7] sym_logp=-0.00 subtree_score=-0.00]
+                      --Right--> (role logp of head '(': -0.00)
+                        Row[head='(' strokes=[8] sym_logp=-0.00 subtree_score=-0.00]
+                          --Right--> (role logp of head 'n': -0.00)
+                            Row[head='n' strokes=[9] sym_logp=-3.83 subtree_score=-0.00]
+                              --Right--> (role logp of head '+': -0.00)
+                                Row[head='+' strokes=[10, 11] sym_logp=0.00 subtree_score=-0.00]
+                                  --Right--> (role logp of head '1': -0.00)
+                                    Row[head='1' strokes=[12] sym_logp=0.00 subtree_score=-0.00]
+                                      --Right--> (role logp of head ')': -0.00)
+                                        Row[head=')' strokes=[13] sym_logp=-0.00 subtree_score=0.00]
