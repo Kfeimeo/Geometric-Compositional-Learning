@@ -35,7 +35,8 @@ def test_offline_trace_recovers_polylines():
     sk = thin(img < 128)
     assert sk.sum() < (img < 128).sum() / 3      # thinned
     ink = image_to_ink(img)
-    assert type(ink) is InkInput and len(ink.strokes) >= 4          # a cross splits at the junction
+    assert type(ink) is InkInput and len(ink.strokes) == 2          # cut at the junction, re-joined by good continuation
+    assert sorted(len(s) for s in ink.strokes)[0] > 30
     xs = np.concatenate([s[:, 0] for s in ink.strokes])
     assert xs.min() < 20 and xs.max() > 100
 

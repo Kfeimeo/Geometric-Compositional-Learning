@@ -19,7 +19,7 @@ pip install -e ".[dev]"
 pytest -q
 ```
 
-51 个测试（含规格要求的 21 项性质测试；Hypothesis 属性测试）。不需要数据集即可运行。
+56 个测试（含规格要求的 21 项性质测试；Hypothesis 属性测试）。不需要数据集即可运行。
 
 ## 不需要数据的演示
 
@@ -69,7 +69,7 @@ python scripts/visualize.py
 
 把墨迹、基元、残差、切分、关系树、Top-K、推导记录画到 `results/figures/`。
 
-实验 A–G：`python experiments/exp_a_primitives.py` 等（见 `docs/experiments.md`）。
+实验 A–G：`python experiments/exp_a_primitives.py` 等；`python scripts/make_report.py` 由 `results/*.json` 重新生成 `docs/experiments.md`。
 
 ## 主要结果（官方划分，自实现指标）
 
@@ -84,6 +84,15 @@ python scripts/visualize.py
 孤立符号（真值切分）：CROHME2023_test top-1 87.07%，top-5 98.39%（101 类）。
 平均解析时间约 0.08 秒/表达式（单核）。完整表格、消融、失败案例与全部 A–G 实验见
 [`docs/experiments.md`](docs/experiments.md)。
+
+## 如实记录的负面结果与限制
+
+* **切分是主要瓶颈**：CROHME2023_val 上 55% 的表达式至少有一个符号切错；>20 个符号的表达式正确率 2.4%。
+* **概念库没有带来识别增益**：自动发明的概念把描述长度降低约 11–12%（留出集），但作为附加特征反而使符号 top-1 下降 0.6–2.3 个点。
+* **未见组合不泛化**：训练中删去"右括号带上标"后，该结构在真值切分+标签下的正确率从 71.6% 掉到 26.1%。
+* **离线 PNG 探针 0/119**：骨架追踪把笔画切碎，离线扩展在 v0.1 中不可用。
+* **规范形只在"模浮点舍入"意义下唯一**：真实数据上的不精确等价变体只有约 25% 的组被逐位合并。
+* 切分假设符号由时间连续的 ≤4 笔组成；评测指标自实现；每个实验单次运行、无置信区间。
 
 ## 文档
 

@@ -109,8 +109,8 @@
 **命题 3.4 [已证明]** 若 `R(B)` 是真子空间，逐层解的残差可以严格大于全局最小残差。
 
 *原因.* `t = A⁺y` 一般不在 `R(B)` 内（下层根本产生不了这个目标），`BB⁺t = P_{R(B)}t` 把它截断后，
-`A P_{R(B)} A⁺ y` 不再是 `y` 在 `R(AB)` 上的投影。数值反例见 `test_layerwise_min_change_is_not_global_min_change`
-（残差 0.291 对 0.1005）与实验 E 的线性链表格。∎
+`A P_{R(B)} A⁺ y` 不再是 `y` 在 `R(AB)` 上的投影。数值反例见 `test_layerwise_min_change_is_not_global_min_change`、
+`scripts/demo_inverse.py`（6→3→6→4 随机链：逐层残差 1.643，全局 1.114）与实验 E 的线性链表格。∎
 
 ### 3.3 修正：可达集投影 + 诱导度量
 

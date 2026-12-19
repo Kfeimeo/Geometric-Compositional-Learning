@@ -161,10 +161,18 @@ def layerwise_vs_global(mats: list, y) -> dict:
 
 
 def reachable_propagation(mats: list, y) -> dict:
-    """Improved layer-wise scheme: before inverting layer i, project its
-    target onto the *reachable* subspace R(A_i ... A_1) (propagated forward
-    once).  This restores the global least-squares residual (proved in
-    docs/inverse_chain_rule.md §3.4) though not necessarily the minimum norm."""
+    """Layer-wise scheme that reproduces the GLOBAL minimum-norm least-squares
+    solution (docs/inverse_chain_rule.md, Theorems 3.5 / 3.6):
+
+      * the target of layer i is first projected onto the reachable subspace
+        R(A_i ... A_1) (a basis is propagated forward once), and
+      * the "minimal change" at each layer is measured in the metric induced
+        by the upstream map, i.e. in input coordinates (min-norm coefficient
+        vector c with z = (A_{i-1} ... A_1) c).
+
+    Result: residual AND norm equal those of pinv(A_K ... A_1) y.  The price
+    is that every layer carries the composed map to the input, so this is an
+    exactness demonstration rather than a cheaper algorithm."""
     reach = [np.eye(mats[0].shape[1])]
     for A in mats:
         reach.append(A @ reach[-1])                     # basis (columns) of the reachable set after layer i

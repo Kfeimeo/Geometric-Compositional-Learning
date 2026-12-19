@@ -44,9 +44,9 @@ src/geonesy/
   concepts/      programs · anti_unification · library · mdl · mining
   evaluation/    metrics(自实现) · runner
   offline/  visualization/
-scripts/        prepare_crohme.sh · inspect_crohme.py · train.py · evaluate.py · visualize.py · demo_*.py
-experiments/    exp_a … exp_g, exp_offline
-tests/          51 个测试（含规格要求的 21 项）
+scripts/        prepare_crohme.sh · inspect_crohme.py · train.py · evaluate.py · visualize.py · make_tables.py · make_report.py · demo_*.py
+experiments/    exp_a … exp_g, exp_offline, failure_analysis
+tests/          56 个测试（含规格要求的 21 项）
 ```
 
 ## 对规格 §2 限制的遵守情况

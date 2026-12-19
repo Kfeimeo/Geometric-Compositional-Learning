@@ -78,7 +78,7 @@ def evaluate(rec, items, summaries, mode: str = "auto", workers: int = 4, return
             agg.add(d)
             tsum += dt
             if return_rows:
-                rows.append((stem, d["exact"], d["structure"], d["ted"], latex))
+                rows.append((stem, d["exact"], d["structure"], d["ted"], latex, d))
     rep = agg.report()
     rep["mode"] = mode
     rep["mean_parse_seconds"] = tsum / max(agg.n, 1)
