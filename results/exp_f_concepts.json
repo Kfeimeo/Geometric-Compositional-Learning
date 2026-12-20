@@ -1,0 +1,435 @@
+{
+ "n_train_symbols": 39539,
+ "n_val_symbols": 17858,
+ "bits_per_token": 5.357552004618084,
+ "mining_seconds": {
+  "auto": 91.35884237289429,
+  "hybrid": 84.62436938285828
+ },
+ "libraries": {
+  "none (fixed primitives)": {
+   "train": {
+    "program_bits": 2154212.7279848806,
+    "library_bits": 0.0,
+    "total_bits": 2154212.7279848806,
+    "mean_tokens_per_symbol": 10.169427653708997,
+    "lossless_expand": true,
+    "uses": {},
+    "n_classes_using": {}
+   },
+   "val_heldout": {
+    "program_bits": 917770.0885990962,
+    "library_bits": 0.0,
+    "total_bits": 917770.0885990962,
+    "mean_tokens_per_symbol": 9.592563556949267,
+    "lossless_expand": true,
+    "uses": {},
+    "n_classes_using": {}
+   },
+   "val_top1_with_concept_count_features": 0.8800537574196439,
+   "concepts": []
+  },
+  "manual": {
+   "train": {
+    "program_bits": 2061944.967361348,
+    "library_bits": 219.65963218934144,
+    "total_bits": 2062164.6269935374,
+    "mean_tokens_per_symbol": 9.733857710109007,
+    "lossless_expand": true,
+    "uses": {
+     "Hook": 5781,
+     "Corner": 4410,
+     "Wave": 792,
+     "Loop": 1409,
+     "ParallelPair": 600,
+     "Cross": 723
+    },
+    "n_classes_using": {
+     "Hook": 101,
+     "Corner": 94,
+     "Wave": 59,
+     "Loop": 48,
+     "ParallelPair": 6,
+     "Cross": 15
+    }
+   },
+   "val_heldout": {
+    "program_bits": 878627.8136533565,
+    "library_bits": 219.65963218934144,
+    "total_bits": 878847.4732855458,
+    "mean_tokens_per_symbol": 9.183447194534663,
+    "lossless_expand": true,
+    "uses": {
+     "Corner": 1348,
+     "Loop": 570,
+     "Hook": 2114,
+     "Cross": 434,
+     "Wave": 449,
+     "ParallelPair": 353
+    },
+    "n_classes_using": {
+     "Corner": 79,
+     "Loop": 36,
+     "Hook": 93,
+     "Cross": 12,
+     "Wave": 52,
+     "ParallelPair": 3
+    }
+   },
+   "val_top1_with_concept_count_features": 0.8740620450218389,
+   "concepts": [
+    "ParallelPair(Dir) -> Curve := Strokes(Seg(?0:Dir), Seg(?0:Dir))   [manual]",
+    "Cross(Dir, Dir) -> Curve := Strokes(Seg(?0:Dir), Seg(?1:Dir))   [manual]",
+    "Loop(Dir, Turn) -> Curve := Arc(?0:Dir, ?1:Turn, 4q)   [manual]",
+    "Hook(Dir, Dir, Turn, Sweep) -> Curve* := Join(Seg(?0:Dir), Arc(?1:Dir, ?2:Turn, ?3:Sweep))   [manual]",
+    "Wave(Dir, Sweep, Dir, Sweep) -> Curve* := Join(Arc(?0:Dir, cw, ?1:Sweep), Arc(?2:Dir, ccw, ?3:Sweep))   [manual]",
+    "Corner(Dir, Dir) -> Curve* := Join(Seg(?0:Dir), Seg(?1:Dir))   [manual]"
+   ]
+  },
+  "auto (mined)": {
+   "train": {
+    "program_bits": 1891371.2266383176,
+    "library_bits": 546.4703044710445,
+    "total_bits": 1891917.6969427885,
+    "mean_tokens_per_symbol": 8.928627431143934,
+    "lossless_expand": true,
+    "uses": {
+     "C4": 1925,
+     "C9": 372,
+     "C3": 5015,
+     "C1": 1837,
+     "C5": 1872,
+     "C2": 1731,
+     "C11": 551,
+     "C8": 394,
+     "C7": 1036,
+     "C6": 1079,
+     "C12": 426,
+     "C10": 427
+    },
+    "n_classes_using": {
+     "C4": 85,
+     "C9": 33,
+     "C3": 95,
+     "C1": 72,
+     "C5": 89,
+     "C2": 66,
+     "C11": 34,
+     "C8": 41,
+     "C7": 78,
+     "C6": 88,
+     "C12": 42,
+     "C10": 19
+    }
+   },
+   "val_heldout": {
+    "program_bits": 815558.7114549924,
+    "library_bits": 546.4703044710445,
+    "total_bits": 816105.1817594635,
+    "mean_tokens_per_symbol": 8.524246836151864,
+    "lossless_expand": true,
+    "uses": {
+     "C3": 1575,
+     "C4": 630,
+     "C11": 211,
+     "C1": 761,
+     "C9": 131,
+     "C7": 430,
+     "C5": 751,
+     "C6": 324,
+     "C2": 755,
+     "C8": 193,
+     "C12": 159,
+     "C10": 197
+    },
+    "n_classes_using": {
+     "C3": 79,
+     "C4": 69,
+     "C11": 24,
+     "C1": 60,
+     "C9": 26,
+     "C7": 58,
+     "C5": 71,
+     "C6": 64,
+     "C2": 47,
+     "C8": 30,
+     "C12": 26,
+     "C10": 7
+    }
+   },
+   "val_top1_with_concept_count_features": 0.8707582036062269,
+   "concepts": [
+    "C1(Dir, Dir) -> Curve* := Join(Arc(?0:Dir, cw, 1q), Arc(?1:Dir, cw, 1q))   [anti-unification]",
+    "C2(Dir, Dir) -> Curve* := Join(Arc(?0:Dir, ccw, 1q), Arc(?1:Dir, ccw, 1q))   [anti-unification]",
+    "C3(Dir, Dir) -> Curve* := Join(Seg(?0:Dir), Seg(?1:Dir))   [anti-unification]",
+    "C4(Dir, Dir) -> Curve* := Join(Arc(?0:Dir, ccw, 1q), Seg(?1:Dir))   [anti-unification]",
+    "C5(Dir, Dir) -> Curve* := Join(Arc(?0:Dir, cw, 1q), Seg(?1:Dir))   [anti-unification]",
+    "C6(Dir, Dir) -> Curve* := Join(Seg(?0:Dir), Arc(?1:Dir, cw, 1q))   [anti-unification]",
+    "C7(Dir, Dir) -> Curve* := Join(Seg(?0:Dir), Arc(?1:Dir, ccw, 1q))   [anti-unification]",
+    "C8(Dir, Dir) -> Curve* := Join(Arc(?0:Dir, cw, 2q), Arc(?1:Dir, cw, 1q))   [anti-unification]",
+    "C9(Dir, Dir) -> Curve* := Join(Arc(?0:Dir, ccw, 2q), Arc(?1:Dir, ccw, 1q))   [anti-unification]",
+    "C10(Dir) -> Curve* := Join(Bez(?0:Dir, \u2199, ccw), Seg(\u2192))   [anti-unification]",
+    "C11(Dir, Dir) -> Curve* := Join(Bez(?0:Dir, \u2190, ccw), Seg(?1:Dir))   [anti-unification]",
+    "C12(Dir, Dir) -> Curve* := Join(Seg(?0:Dir), Bez(?1:Dir, \u2199, ccw))   [anti-unification]"
+   ]
+  },
+  "hybrid (manual + mined)": {
+   "train": {
+    "program_bits": 1879338.1648359452,
+    "library_bits": 787.5601446788584,
+    "total_bits": 1880125.7249806242,
+    "mean_tokens_per_symbol": 8.871822757277625,
+    "lossless_expand": true,
+    "uses": {
+     "H9": 298,
+     "Hook": 5781,
+     "Corner": 4410,
+     "H1": 1507,
+     "H3": 1463,
+     "H4": 1244,
+     "H2": 1266,
+     "H6": 537,
+     "Wave": 792,
+     "H8": 582,
+     "Loop": 1409,
+     "H12": 305,
+     "H7": 349,
+     "H11": 262,
+     "H10": 428,
+     "H5": 423,
+     "ParallelPair": 600,
+     "Cross": 723
+    },
+    "n_classes_using": {
+     "H9": 29,
+     "Hook": 101,
+     "Corner": 94,
+     "H1": 67,
+     "H3": 83,
+     "H4": 81,
+     "H2": 60,
+     "H6": 34,
+     "Wave": 59,
+     "H8": 64,
+     "Loop": 48,
+     "H12": 20,
+     "H7": 38,
+     "H11": 37,
+     "H10": 42,
+     "H5": 17,
+     "ParallelPair": 6,
+     "Cross": 15
+    }
+   },
+   "val_heldout": {
+    "program_bits": 803380.9957484956,
+    "library_bits": 787.5601446788584,
+    "total_bits": 804168.5558931744,
+    "mean_tokens_per_symbol": 8.396964945682607,
+    "lossless_expand": true,
+    "uses": {
+     "Corner": 1348,
+     "H4": 397,
+     "H6": 208,
+     "Loop": 570,
+     "H1": 645,
+     "H9": 103,
+     "Hook": 2114,
+     "H8": 171,
+     "H3": 616,
+     "H2": 564,
+     "H11": 122,
+     "Cross": 434,
+     "Wave": 449,
+     "H7": 160,
+     "ParallelPair": 353,
+     "H10": 161,
+     "H12": 159,
+     "H5": 195
+    },
+    "n_classes_using": {
+     "Corner": 79,
+     "H4": 59,
+     "H6": 24,
+     "Loop": 36,
+     "H1": 56,
+     "H9": 20,
+     "Hook": 93,
+     "H8": 44,
+     "H3": 66,
+     "H2": 42,
+     "H11": 22,
+     "Cross": 12,
+     "Wave": 52,
+     "H7": 27,
+     "ParallelPair": 3,
+     "H10": 27,
+     "H12": 16,
+     "H5": 7
+    }
+   },
+   "val_top1_with_concept_count_features": 0.8570948594467466,
+   "concepts": [
+    "ParallelPair(Dir) -> Curve := Strokes(Seg(?0:Dir), Seg(?0:Dir))   [manual]",
+    "Cross(Dir, Dir) -> Curve := Strokes(Seg(?0:Dir), Seg(?1:Dir))   [manual]",
+    "Loop(Dir, Turn) -> Curve := Arc(?0:Dir, ?1:Turn, 4q)   [manual]",
+    "Hook(Dir, Dir, Turn, Sweep) -> Curve* := Join(Seg(?0:Dir), Arc(?1:Dir, ?2:Turn, ?3:Sweep))   [manual]",
+    "Wave(Dir, Sweep, Dir, Sweep) -> Curve* := Join(Arc(?0:Dir, cw, ?1:Sweep), Arc(?2:Dir, ccw, ?3:Sweep))   [manual]",
+    "Corner(Dir, Dir) -> Curve* := Join(Seg(?0:Dir), Seg(?1:Dir))   [manual]",
+    "H1(Dir, Dir) -> Curve* := Join(Arc(?0:Dir, cw, 1q), Arc(?1:Dir, cw, 1q))   [anti-unification]",
+    "H2(Dir, Dir) -> Curve* := Join(Arc(?0:Dir, ccw, 1q), Arc(?1:Dir, ccw, 1q))   [anti-unification]",
+    "H3(Dir, Dir) -> Curve* := Join(Arc(?0:Dir, cw, 1q), Seg(?1:Dir))   [anti-unification]",
+    "H4(Dir, Dir) -> Curve* := Join(Arc(?0:Dir, ccw, 1q), Seg(?1:Dir))   [anti-unification]",
+    "H5(Dir) -> Curve* := Join(Bez(?0:Dir, \u2199, ccw), Seg(\u2192))   [anti-unification]",
+    "H6(Dir, Dir) -> Curve* := Join(Bez(?0:Dir, \u2190, ccw), Seg(?1:Dir))   [anti-unification]",
+    "H7(Dir, Dir) -> Curve* := Join(Arc(?0:Dir, cw, 1q), Arc(?1:Dir, cw, 2q))   [anti-unification]",
+    "H8(Dir, Dir) -> Curve* := Join(Bez(?0:Dir, ?0:Dir, s), Seg(?1:Dir))   [anti-unification]",
+    "H9(Dir, Dir) -> Curve* := Join(Arc(?0:Dir, ccw, 2q), Arc(?1:Dir, ccw, 1q))   [anti-unification]",
+    "H10(Dir, Dir) -> Curve* := Join(Seg(?0:Dir), Bez(?1:Dir, \u2199, ccw))   [anti-unification]",
+    "H11(Dir, Dir) -> Curve* := Join(Arc(?0:Dir, cw, 2q), Arc(?1:Dir, cw, 1q))   [anti-unification]",
+    "H12(Dir) -> Curve* := Join(Seg(\u2193), Bez(\u2191, ?0:Dir, ccw))   [anti-unification]"
+   ]
+  }
+ },
+ "auto_history": [
+  {
+   "round": 0,
+   "programs_bits": 2045612.8463755075,
+   "library_bits": 0.0,
+   "total_bits": 2045612.8463755075,
+   "concept": null
+  },
+  {
+   "round": 1,
+   "concept": "C1(Dir, Dir) -> Curve* := Join(Arc(?0:Dir, cw, 1q), Arc(?1:Dir, cw, 1q))",
+   "uses": 1837,
+   "predicted_gain_bits": 56023.14080784874,
+   "programs_bits": 1998884.5001786232,
+   "library_bits": 50.87462841250339,
+   "total_bits": 1998935.3748070358,
+   "origin": "anti-unification",
+   "seconds": 8.979779481887817
+  },
+  {
+   "round": 2,
+   "concept": "C2(Dir, Dir) -> Curve* := Join(Arc(?0:Dir, ccw, 1q), Arc(?1:Dir, ccw, 1q))",
+   "uses": 1731,
+   "predicted_gain_bits": 52787.51444081352,
+   "programs_bits": 1954852.5092876016,
+   "library_bits": 101.74925682500678,
+   "total_bits": 1954954.2585444266,
+   "origin": "anti-unification",
+   "seconds": 8.812421560287476
+  },
+  {
+   "round": 3,
+   "concept": "C3(Dir, Dir) -> Curve* := Join(Seg(?0:Dir), Seg(?1:Dir))",
+   "uses": 5015,
+   "predicted_gain_bits": 50996.7275206934,
+   "programs_bits": 1929338.8831387311,
+   "library_bits": 132.27403387250882,
+   "total_bits": 1929471.1571726035,
+   "origin": "anti-unification",
+   "seconds": 8.9269118309021
+  },
+  {
+   "round": 4,
+   "concept": "C4(Dir, Dir) -> Curve* := Join(Arc(?0:Dir, ccw, 1q), Seg(?1:Dir))",
+   "uses": 1925,
+   "predicted_gain_bits": 39132.76417489761,
+   "programs_bits": 1899958.7852305104,
+   "library_bits": 172.97373660251154,
+   "total_bits": 1900131.758967113,
+   "origin": "anti-unification",
+   "seconds": 9.070437669754028
+  },
+  {
+   "round": 5,
+   "concept": "C5(Dir, Dir) -> Curve* := Join(Arc(?0:Dir, cw, 1q), Seg(?1:Dir))",
+   "uses": 1872,
+   "predicted_gain_bits": 38054.22205255253,
+   "programs_bits": 1871387.5939140485,
+   "library_bits": 213.67343933251425,
+   "total_bits": 1871601.267353381,
+   "origin": "anti-unification",
+   "seconds": 7.406595945358276
+  },
+  {
+   "round": 6,
+   "concept": "C6(Dir, Dir) -> Curve* := Join(Seg(?0:Dir), Arc(?1:Dir, cw, 1q))",
+   "uses": 1079,
+   "predicted_gain_bits": 21916.78992010646,
+   "programs_bits": 1854919.476696921,
+   "library_bits": 254.37314206251696,
+   "total_bits": 1855173.8498389835,
+   "origin": "anti-unification",
+   "seconds": 7.521660327911377
+  },
+  {
+   "round": 7,
+   "concept": "C7(Dir, Dir) -> Curve* := Join(Seg(?0:Dir), Arc(?1:Dir, ccw, 1q))",
+   "uses": 1036,
+   "predicted_gain_bits": 21041.746311411403,
+   "programs_bits": 1839107.642186315,
+   "library_bits": 295.0728447925197,
+   "total_bits": 1839402.7150311077,
+   "origin": "anti-unification",
+   "seconds": 6.88712215423584
+  },
+  {
+   "round": 8,
+   "concept": "C8(Dir, Dir) -> Curve* := Join(Arc(?0:Dir, cw, 2q), Arc(?1:Dir, cw, 1q))",
+   "uses": 394,
+   "predicted_gain_bits": 11975.887528303298,
+   "programs_bits": 1829085.340389052,
+   "library_bits": 345.9474732050231,
+   "total_bits": 1829431.2878622569,
+   "origin": "anti-unification",
+   "seconds": 7.2078564167022705
+  },
+  {
+   "round": 9,
+   "concept": "C9(Dir, Dir) -> Curve* := Join(Arc(?0:Dir, ccw, 2q), Arc(?1:Dir, ccw, 1q))",
+   "uses": 372,
+   "predicted_gain_bits": 11304.342433258253,
+   "programs_bits": 1819622.6595043263,
+   "library_bits": 396.82210161752647,
+   "total_bits": 1820019.4816059438,
+   "origin": "anti-unification",
+   "seconds": 6.893000841140747
+  },
+  {
+   "round": 10,
+   "concept": "C10(Dir) -> Curve* := Join(Bez(?0:Dir, \u2199, ccw), Seg(\u2192))",
+   "uses": 427,
+   "predicted_gain_bits": 10821.03346333947,
+   "programs_bits": 1810933.2729714706,
+   "library_bits": 437.52180434752916,
+   "total_bits": 1811370.7947758182,
+   "origin": "anti-unification",
+   "seconds": 6.892675399780273
+  },
+  {
+   "round": 11,
+   "concept": "C11(Dir, Dir) -> Curve* := Join(Bez(?0:Dir, \u2190, ccw), Seg(?1:Dir))",
+   "uses": 551,
+   "predicted_gain_bits": 11172.068399385744,
+   "programs_bits": 1802523.6968948839,
+   "library_bits": 478.2215070775319,
+   "total_bits": 1803001.9184019614,
+   "origin": "anti-unification",
+   "seconds": 6.719624996185303
+  },
+  {
+   "round": 12,
+   "concept": "C12(Dir, Dir) -> Curve* := Join(Seg(?0:Dir), Bez(?1:Dir, \u2199, ccw))",
+   "uses": 426,
+   "predicted_gain_bits": 8628.336978760575,
+   "programs_bits": 1796021.919383766,
+   "library_bits": 518.9212098075346,
+   "total_bits": 1796540.8405935734,
+   "origin": "anti-unification",
+   "seconds": 5.988990545272827
+  }
+ ]
+}

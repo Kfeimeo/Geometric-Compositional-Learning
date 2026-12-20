@@ -1,0 +1,180 @@
+{
+ "n": 555,
+ "categories": {
+  "1 correct": {
+   "count": 116,
+   "fraction": 0.209009009009009,
+   "mean_gt_symbols": 6.5344827586206895
+  },
+  "2 segmentation error (possibly with others)": {
+   "count": 306,
+   "fraction": 0.5513513513513514,
+   "mean_gt_symbols": 11.852941176470589
+  },
+  "3 segmentation ok, structure ok, symbol label error only": {
+   "count": 68,
+   "fraction": 0.12252252252252252,
+   "mean_gt_symbols": 8.588235294117647
+  },
+  "4 segmentation ok, label error and structure error": {
+   "count": 48,
+   "fraction": 0.08648648648648649,
+   "mean_gt_symbols": 10.625
+  },
+  "5 segmentation and labels ok, relation/structure error only": {
+   "count": 17,
+   "fraction": 0.03063063063063063,
+   "mean_gt_symbols": 10.411764705882353
+  }
+ },
+ "examples": {
+  "3 segmentation ok, structure ok, symbol label error only": [
+   {
+    "file": "form_045_E353",
+    "predicted": "x \\in c",
+    "ground_truth_latex(not normalised)": "x\\in C",
+    "tree_edit_distance": 1
+   },
+   {
+    "file": "form_045_E354",
+    "predicted": "5 ^ { 0 } = \\frac { 1 } { \\sqrt { 2 } } ( r + v )",
+    "ground_truth_latex(not normalised)": "Y^0 = \\frac{1}{\\sqrt 2} (r+v)",
+    "tree_edit_distance": 1
+   },
+   {
+    "file": "form_046_E362",
+    "predicted": "7 . 0 7 - 4 . 5 \\times 1 0 ^ { - 3 }",
+    "ground_truth_latex(not normalised)": "1.07-4.5 \\times 10^{-3}",
+    "tree_edit_distance": 1
+   },
+   {
+    "file": "form_046_E364",
+    "predicted": "\\sum m _ { i } = n",
+    "ground_truth_latex(not normalised)": "\\sum m_i = m",
+    "tree_edit_distance": 1
+   }
+  ],
+  "2 segmentation error (possibly with others)": [
+   {
+    "file": "form_045_E355",
+    "predicted": "x _ { , } ^ { 5 _ { 3 C _ { , } } ^ { 6 } x _ { , } ^ { 7 } x _ { 1 } ^ { 8 } x ^ { 9 } }",
+    "ground_truth_latex(not normalised)": "x^5, x^6, x^7, x^8,x^9",
+    "tree_edit_distance": 12
+   },
+   {
+    "file": "form_045_E359",
+    "predicted": "\\pm \\sqrt { p - 1 } n",
+    "ground_truth_latex(not normalised)": "\\pm \\sqrt{p-1}",
+    "tree_edit_distance": 1
+   },
+   {
+    "file": "form_046_E363",
+    "predicted": "o ( 0 ( ^ { = \\sin ^ { 3 } \\theta _ { 0 } ( 0 }",
+    "ground_truth_latex(not normalised)": "da = \\sin^3 \\theta d\\theta",
+    "tree_edit_distance": 8
+   },
+   {
+    "file": "form_046_E365",
+    "predicted": "\\frac { 2 \\pi _ { 1 } } { n + 1 }",
+    "ground_truth_latex(not normalised)": "\\frac{2\\pi}{n+1}",
+    "tree_edit_distance": 1
+   }
+  ],
+  "1 correct": [
+   {
+    "file": "form_045_E357",
+    "predicted": "x ^ { 4 } - x ^ { 8 }",
+    "ground_truth_latex(not normalised)": "x^4 - x^8",
+    "tree_edit_distance": 0
+   },
+   {
+    "file": "form_046_E366",
+    "predicted": "a \\leq | t | \\leq b",
+    "ground_truth_latex(not normalised)": "a \\leq |t| \\leq b",
+    "tree_edit_distance": 0
+   },
+   {
+    "file": "form_048_E382",
+    "predicted": "\\log ( x )",
+    "ground_truth_latex(not normalised)": "\\log(x)",
+    "tree_edit_distance": 0
+   },
+   {
+    "file": "form_049_E385",
+    "predicted": "- \\frac { \\pi } { 4 }",
+    "ground_truth_latex(not normalised)": "-\\frac{\\pi}{4}",
+    "tree_edit_distance": 0
+   }
+  ],
+  "4 segmentation ok, label error and structure error": [
+   {
+    "file": "form_045_E360",
+    "predicted": "1 ^ { - } 5 9 5 x _ { 1 } ^ { 0 ^ { - 3 } }",
+    "ground_truth_latex(not normalised)": "1.595\\times 10^{-3}",
+    "tree_edit_distance": 6
+   },
+   {
+    "file": "form_046_E368",
+    "predicted": "k _ { t } \\frac { 1 5 } { 2 }",
+    "ground_truth_latex(not normalised)": "k+\\frac {15}{ 2}",
+    "tree_edit_distance": 2
+   },
+   {
+    "file": "form_048_E377",
+    "predicted": "w = \\frac { a _ { 2 t } b } { c z _ { t } d }",
+    "ground_truth_latex(not normalised)": "w=\\frac{az+b}{cz+d}",
+    "tree_edit_distance": 6
+   },
+   {
+    "file": "form_048_E379",
+    "predicted": "\\cos n _ { \\theta }",
+    "ground_truth_latex(not normalised)": "\\cos n\\sigma",
+    "tree_edit_distance": 1
+   }
+  ],
+  "5 segmentation and labels ok, relation/structure error only": [
+   {
+    "file": "form_047_E373",
+    "predicted": "\\frac { ( 3 + z ^ { 2 } ) ^ { 2 } } { 1 ^ { 6 } }",
+    "ground_truth_latex(not normalised)": "\\frac{(3+z^2)^2}{16}",
+    "tree_edit_distance": 1
+   },
+   {
+    "file": "form_049_E388",
+    "predicted": "7 , 5 \\times 1 0 ^ { - 5 }",
+    "ground_truth_latex(not normalised)": "7,5\\times10^-5",
+    "tree_edit_distance": 2
+   },
+   {
+    "file": "form_063_E502",
+    "predicted": "\\sqrt { n _ { \\theta } }",
+    "ground_truth_latex(not normalised)": "\\sqrt{n\\theta }",
+    "tree_edit_distance": 1
+   },
+   {
+    "file": "form_071_E562",
+    "predicted": "\\frac { ( - z ^ { 2 } ) _ { 6 } ( 1 + z ^ { 2 } ) } { 9 _ { 1 } }",
+    "ground_truth_latex(not normalised)": "\\frac{(9-z^2)(1+z^2)}{16}",
+    "tree_edit_distance": 4
+   }
+  ]
+ },
+ "expression_rate_by_size": {
+  "<=5": {
+   "n": 165,
+   "rate": 0.3393939393939394
+  },
+  "6-10": {
+   "n": 165,
+   "rate": 0.2545454545454545
+  },
+  "11-20": {
+   "n": 183,
+   "rate": 0.09289617486338798
+  },
+  ">20": {
+   "n": 42,
+   "rate": 0.023809523809523808
+  }
+ }
+}

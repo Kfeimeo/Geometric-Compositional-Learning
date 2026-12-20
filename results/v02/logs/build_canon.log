@@ -1,0 +1,6 @@
+{'spec': 'corner45+join', 'n_expressions': 12024, 'pieces_per_stroke': 1.7919086913302273, 'gt_symbols_lost_to_cross_symbol_joins': 4, 'n_gt_symbols': 118995, 'pieces_per_symbol_cdf': {'1': 0.22495062817765452, '2': 0.5728055800663894, '3': 0.8263204336316652, '4': 0.9330644144711963, '6': 0.9821421068112105, '8': 0.9939325181730325, '10': 0.9988823059792429, '12': 0.9998655405689315}} 239 s
+registered C2w 245 s
+registered C2dw 251 s
+registered C4 255 s
+registered C4d 260 s
+[saved results/v02/experiment_k/canon_stats_corner45_join.json]

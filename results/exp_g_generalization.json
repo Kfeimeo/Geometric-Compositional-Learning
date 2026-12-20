@@ -1,0 +1,122 @@
+{
+ "note": "self-defined splits; metrics self-implemented; weights reused from the full model (no re-tuning)",
+ "splits": {
+  "length (train: <=8 symbols; test: >8 symbols)": {
+   "n_train_expr": 6114,
+   "n_train_removed": 5870,
+   "n_test_ood": 902,
+   "n_test_iid": 790,
+   "train_seconds": 25.596720695495605,
+   "ood/restricted/auto": {
+    "expression_rate": 0.10333333333333333,
+    "structure_rate": 0.22833333333333333
+   },
+   "ood/restricted/oracle_seg+label": {
+    "expression_rate": 0.5883333333333334,
+    "structure_rate": 0.5883333333333334
+   },
+   "ood/full/auto": {
+    "expression_rate": 0.14166666666666666,
+    "structure_rate": 0.23833333333333334
+   },
+   "ood/full/oracle_seg+label": {
+    "expression_rate": 0.645,
+    "structure_rate": 0.645
+   },
+   "iid/restricted/auto": {
+    "expression_rate": 0.35333333333333333,
+    "structure_rate": 0.5366666666666666
+   },
+   "iid/restricted/oracle_seg+label": {
+    "expression_rate": 0.87,
+    "structure_rate": 0.875
+   },
+   "iid/full/auto": {
+    "expression_rate": 0.34,
+    "structure_rate": 0.49
+   },
+   "iid/full/oracle_seg+label": {
+    "expression_rate": 0.8783333333333333,
+    "structure_rate": 0.8833333333333333
+   }
+  },
+  "depth (train: nesting depth <=1; test: depth >=2)": {
+   "n_train_expr": 9590,
+   "n_train_removed": 2394,
+   "n_test_ood": 288,
+   "n_test_iid": 1404,
+   "train_seconds": 67.05618643760681,
+   "ood/restricted/auto": {
+    "expression_rate": 0.06944444444444445,
+    "structure_rate": 0.1076388888888889
+   },
+   "ood/restricted/oracle_seg+label": {
+    "expression_rate": 0.4826388888888889,
+    "structure_rate": 0.4826388888888889
+   },
+   "ood/full/auto": {
+    "expression_rate": 0.10416666666666667,
+    "structure_rate": 0.1736111111111111
+   },
+   "ood/full/oracle_seg+label": {
+    "expression_rate": 0.5694444444444444,
+    "structure_rate": 0.5694444444444444
+   },
+   "iid/restricted/auto": {
+    "expression_rate": 0.275,
+    "structure_rate": 0.4533333333333333
+   },
+   "iid/restricted/oracle_seg+label": {
+    "expression_rate": 0.8133333333333334,
+    "structure_rate": 0.815
+   },
+   "iid/full/auto": {
+    "expression_rate": 0.2783333333333333,
+    "structure_rate": 0.41833333333333333
+   },
+   "iid/full/oracle_seg+label": {
+    "expression_rate": 0.7916666666666666,
+    "structure_rate": 0.7933333333333333
+   }
+  },
+  "combination (train: no superscript on ')'; test: has it)": {
+   "n_train_expr": 11426,
+   "n_train_removed": 558,
+   "n_test_ood": 88,
+   "n_test_iid": 1604,
+   "train_seconds": 81.86021995544434,
+   "ood/restricted/auto": {
+    "expression_rate": 0.045454545454545456,
+    "structure_rate": 0.07954545454545454
+   },
+   "ood/restricted/oracle_seg+label": {
+    "expression_rate": 0.26136363636363635,
+    "structure_rate": 0.26136363636363635
+   },
+   "ood/full/auto": {
+    "expression_rate": 0.13636363636363635,
+    "structure_rate": 0.18181818181818182
+   },
+   "ood/full/oracle_seg+label": {
+    "expression_rate": 0.7159090909090909,
+    "structure_rate": 0.7159090909090909
+   },
+   "iid/restricted/auto": {
+    "expression_rate": 0.225,
+    "structure_rate": 0.35833333333333334
+   },
+   "iid/restricted/oracle_seg+label": {
+    "expression_rate": 0.7466666666666667,
+    "structure_rate": 0.7466666666666667
+   },
+   "iid/full/auto": {
+    "expression_rate": 0.23166666666666666,
+    "structure_rate": 0.35333333333333333
+   },
+   "iid/full/oracle_seg+label": {
+    "expression_rate": 0.7483333333333333,
+    "structure_rate": 0.7483333333333333
+   }
+  }
+ }
+}

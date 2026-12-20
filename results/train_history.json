@@ -1,0 +1,143 @@
+{
+ "phases": [
+  {
+   "phase": 2,
+   "n_examples": 183692,
+   "skipped_expr": 0,
+   "n_components": 1486,
+   "n_classes": 102,
+   "dim": 110,
+   "seconds": 51.53062295913696
+  },
+  {
+   "phase": 3,
+   "n_role_samples": 127801,
+   "expressions_used": 11443,
+   "skipped": {
+    "unaligned symbols": 541,
+    "lg issues": 40
+   },
+   "seconds": 15.871873140335083
+  },
+  {
+   "phase": "3b",
+   "n_pairs": 154769,
+   "merge_frac": 0.3055586066977237,
+   "lm_graphs": 11984
+  }
+ ],
+ "updates": [
+  {
+   "what": "symbol mixture",
+   "type": "closed-form ML + k-means (EM-style)"
+  },
+  {
+   "what": "relation gaussians",
+   "type": "closed-form ML"
+  },
+  {
+   "what": "pair model + label bigram",
+   "type": "closed-form ML / counts"
+  },
+  {
+   "what": "baseline",
+   "val_expr_rate": 0.16
+  },
+  {
+   "what": "unexplained=-4.0",
+   "type": "local coordinate proposal",
+   "val_expr_rate": 0.16,
+   "accepted": false
+  },
+  {
+   "what": "unexplained=-14.0",
+   "type": "local coordinate proposal",
+   "val_expr_rate": 0.16333333333333333,
+   "accepted": true
+  },
+  {
+   "what": "bias1=-1.0",
+   "type": "local coordinate proposal",
+   "val_expr_rate": 0.16333333333333333,
+   "accepted": false
+  },
+  {
+   "what": "bias1=1.0",
+   "type": "local coordinate proposal",
+   "val_expr_rate": 0.15,
+   "accepted": false
+  },
+  {
+   "what": "bias1=2.0",
+   "type": "local coordinate proposal",
+   "val_expr_rate": 0.14,
+   "accepted": false
+  },
+  {
+   "what": "w_pair=0.5",
+   "type": "local coordinate proposal",
+   "val_expr_rate": 0.17,
+   "accepted": true
+  },
+  {
+   "what": "w_pair=2.0",
+   "type": "local coordinate proposal",
+   "val_expr_rate": 0.16,
+   "accepted": false
+  },
+  {
+   "what": "w_pair=3.0",
+   "type": "local coordinate proposal",
+   "val_expr_rate": 0.15333333333333332,
+   "accepted": false
+  },
+  {
+   "what": "w_lm=0.0",
+   "type": "local coordinate proposal",
+   "val_expr_rate": 0.15,
+   "accepted": false
+  },
+  {
+   "what": "w_lm=0.5",
+   "type": "local coordinate proposal",
+   "val_expr_rate": 0.15666666666666668,
+   "accepted": false
+  },
+  {
+   "what": "w_lm=2.0",
+   "type": "local coordinate proposal",
+   "val_expr_rate": 0.17666666666666667,
+   "accepted": true
+  },
+  {
+   "what": "w_rel=0.5",
+   "type": "local coordinate proposal",
+   "val_expr_rate": 0.17333333333333334,
+   "accepted": false
+  },
+  {
+   "what": "w_rel=2.0",
+   "type": "local coordinate proposal",
+   "val_expr_rate": 0.18666666666666668,
+   "accepted": true
+  },
+  {
+   "what": "w_cls=0.5",
+   "type": "local coordinate proposal",
+   "val_expr_rate": 0.19,
+   "accepted": true
+  },
+  {
+   "what": "w_cls=1.0",
+   "type": "local coordinate proposal",
+   "val_expr_rate": 0.18666666666666668,
+   "accepted": false
+  },
+  {
+   "what": "w_cls=2.0",
+   "type": "local coordinate proposal",
+   "val_expr_rate": 0.17,
+   "accepted": false
+  }
+ ]
+}

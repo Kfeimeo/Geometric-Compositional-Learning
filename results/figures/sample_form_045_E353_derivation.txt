@@ -1,0 +1,6 @@
+total=-0.95 = seg -0.52 + 0.5*cls -0.80 + 2.0*rel -0.01; unexplained strokes=[]
+Row[head='x' strokes=[0, 1] sym_logp=0.00 subtree_score=-0.01]
+  --Right--> (role logp of head '\\in': -0.00)
+    Row[head='\\in' strokes=[2, 3] sym_logp=-0.00 subtree_score=-0.01]
+      --Right--> (role logp of head 'c': -0.01)
+        Row[head='c' strokes=[4] sym_logp=-0.80 subtree_score=0.00]

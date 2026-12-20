@@ -1,0 +1,120 @@
+{
+ "obtained": true,
+ "source_url": "https://gitlab.com/dprl/lgeval.git",
+ "lgeval_commit": "c94f6dd2d965bb8faabf0680d1a4fde7761d76cc",
+ "lgeval_version": "0.4.0 (README), commit dated 2025-05-13",
+ "patches_applied": [],
+ "extra_dependencies": [
+  "https://gitlab.com/dprl/msg_debug.git @ dbadd74ef1f6c06129e0361be03d47a7ceab7c43 cloned into lgeval/msg_debug (as lgeval's own `install` script does)",
+  "mr4mp==2.5.0 and parts==1.4.0 from PyPI (pinned in lgeval requirements.txt), installed with --no-deps into a scratch dir"
+ ],
+ "subset": "val/CROHME2023_val",
+ "mode": "auto",
+ "n_files": 555,
+ "official_expression_rate": 0.14594594594594595,
+ "official_expression_correct": 81,
+ "official_structure_rate": 0.24324324324324326,
+ "official_structure_correct": 135,
+ "official_le1_rate": 0.21621621621621623,
+ "official_le2_rate": 0.22882882882882882,
+ "official_symbol_det_class_f1": 0.3857,
+ "official_relation_det_class_f1": 0.5991,
+ "our_expression_rate": 0.209009009009009,
+ "our_expression_correct": 116,
+ "our_structure_rate": 0.34234234234234234,
+ "our_structure_correct": 190,
+ "our_le1_rate": 0.3117117117117117,
+ "our_le2_rate": 0.36936936936936937,
+ "n_disagreements": 35,
+ "n_structure_disagreements": 55,
+ "disagreement_direction": "all 35: ours=exact, official=incorrect; none the other way",
+ "disagreeing_files": [
+  "form_049_E385",
+  "form_050_E396",
+  "form_051_E404",
+  "form_054_E428",
+  "form_057_E451",
+  "form_057_E452",
+  "form_058_E457",
+  "form_059_E467",
+  "form_062_E493",
+  "form_062_E495",
+  "form_065_E514",
+  "form_069_E551",
+  "form_072_E573",
+  "form_076_E604",
+  "form_077_E612",
+  "form_080_E634",
+  "form_080_E635",
+  "form_080_E637",
+  "form_5_651_E3251",
+  "form_5_653_E3262",
+  "form_5_654_E3266",
+  "form_5_657_E3285",
+  "form_5_658_E3288",
+  "form_5_658_E3289",
+  "form_5_659_E3295",
+  "form_5_f_166_E827",
+  "form_5_f_171_E852",
+  "form_5_f_176_E880",
+  "form_5_f_178_E887",
+  "form_5_f_183_E915",
+  "form_5_f_194_E968",
+  "form_5_f_204_E1017",
+  "form_5_f_205_E1025",
+  "form_5_f_208_E1038",
+  "form_5_f_208_E1040"
+ ],
+ "examples": [
+  {
+   "file": "form_049_E385",
+   "ours_exact": true,
+   "official_correct": false,
+   "cause": "prediction path ids ORA/ORB vs ground truth ORAbove/ORBelow; lgeval reports *N,ORA,\\pi vs ABSENT and *N,ORAbove,ABSENT vs \\pi (4 node + 4 edge diffs)"
+  },
+  {
+   "file": "form_050_E396",
+   "ours_exact": true,
+   "official_correct": false,
+   "cause": "prediction path id OI vs ground truth OInside (sqrt argument); 2 node + 2 edge diffs"
+  },
+  {
+   "file": "form_051_E404",
+   "ours_exact": true,
+   "official_correct": false,
+   "cause": "fraction: prediction OA/OB vs ground truth OAbove/OBelow; 4 node + 4 edge diffs"
+  },
+  {
+   "file": "form_054_E428",
+   "ours_exact": true,
+   "official_correct": false,
+   "cause": "same: prediction file contains an A/B/I-abbreviated path id (checked mechanically for all 35 files)"
+  },
+  {
+   "file": "form_057_E451",
+   "ours_exact": true,
+   "official_correct": false,
+   "cause": "same: prediction file contains an A/B/I-abbreviated path id (checked mechanically for all 35 files)"
+  }
+ ],
+ "official_after_path_name_normalisation": {
+  "what": "same predictions, only the path identifier (5th field of O lines) rewritten with the ground-truth relation names (Above/Below/Inside instead of A/B/I); labels and R lines untouched",
+  "expression_rate": 0.209009009009009,
+  "expression_correct": 116,
+  "structure_rate": 0.34234234234234234,
+  "structure_correct": 190,
+  "le1_rate": 0.3027027027027027,
+  "le2_rate": 0.33153153153153153,
+  "n_disagreements_with_ours": 0,
+  "n_structure_disagreements_with_ours": 0
+ },
+ "notes": [
+  "LgEval ran unmodified on Python 3.13; evallg.py was launched through a 9-line wrapper (run_evallg.py) so python -I could be used (PYTHONPATH is ignored under -I). LgEvalDir is not needed when evallg.py is called directly (it is only used by the bash wrappers bin/evaluate and bin/fasteval).",
+  "Rates come from the 'FILES' block of Summary.txt (directory / fasteval mode of src/evallg.py): expression rate = 'Structure + Classes *Final', structure rate = 'Structure'. Cross-check: the classic per-file path used by bin/evaluate (evallg.py out gt INTER; a file is Incorrect iff a '*' diff line is printed) also gives 81/555.",
+  "Cause of all disagreements: SymLG.to-file writer in src/geonesy/data/symlg.py (_ABBR, line 17/96) abbreviates Above/Below/Inside to A/B/I when building the path identifier, while the CROHME 2023 ground truth uses OAbove/OBelow/OInside (tokens seen in the 555 GT files: R, Sup, Sub, Above, Below, Inside). LgEval matches primitives by the literal identifier string, so every symbol under a fraction/root/limit is counted as missing plus spurious. Our symlg_compare recomputes paths from the R edges and therefore hides this. All 35 exact-disagreements and all 55 structure-disagreements are files whose prediction contains an A/B/I path token; no file that both metrics call exact contains one.",
+  "So the as-written .lg files score 14.59% / 24.32% officially; the recognition result itself is 20.90% / 34.23% once the identifier naming is fixed, at which point LgEval and symlg_compare agree on all 555 files for both exact and structure. src/ was not modified; the writer still needs the fix.",
+  "<=1 / <=2 error rates are NOT comparable between the tools: LgEval's histogram counts D_B (number of differing node + directed-edge labels over all primitive pairs); our le1/le2 use a different count (le1 = 173 files = files with path_graph_edit <= 2). With normalised paths LgEval gives 168 (30.27%) and 184 (33.15%) versus our 173 (31.17%) and 205 (36.94%).",
+  "LgEval counts 5655 target objects while the GT files have 5669 O lines: some GT files (e.g. form_053_E423, form_064_E510, form_074_E587, form_078_E622, form_5_647_E3233) contain several objects with the same path id 'O', which LgEval merges into one primitive. Not investigated further.",
+  "Only val/CROHME2023_val was evaluated; the test split was not run."
+ ]
+}

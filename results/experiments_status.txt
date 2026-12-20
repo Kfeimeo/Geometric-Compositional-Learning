@@ -1,0 +1,7 @@
+exp_cd_recognition exit 0
+exp_a_primitives exit 0
+exp_b_canonical exit 143
+exp_e_inverse exit 0
+exp_f_concepts exit 0
+exp_g_generalization exit 0
+exp_b_canonical (rerun, two-phase N) exit 0

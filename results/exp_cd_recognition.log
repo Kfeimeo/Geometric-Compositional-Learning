@@ -1,0 +1,17 @@
+val CROHME2016_test C 0.8771023053572894 0.985724833866601
+val CROHME2016_test auto 0.2467 0.374
+val CROHME2016_test oracle_seg 0.408 0.6696
+val CROHME2016_test oracle_seg+label 0.7568 0.7637
+val CROHME2023_val C 0.8618804021873346 0.9816546128064915
+val CROHME2023_val auto 0.209 0.3423
+val CROHME2023_val oracle_seg 0.3712 0.6198
+val CROHME2023_val oracle_seg+label 0.7477 0.7477
+test CROHME2019_test C 0.8825594383277485 0.9871549385670975
+test CROHME2019_test auto 0.2535 0.3912
+test CROHME2019_test oracle_seg 0.4098 0.6686
+test CROHME2019_test oracle_seg+label 0.7521 0.7529
+test CROHME2023_test C 0.8706904076110674 0.9838526664921009
+test CROHME2023_test auto 0.2505 0.3728
+test CROHME2023_test oracle_seg 0.4315 0.6585
+test CROHME2023_test oracle_seg+label 0.7555 0.759
+[saved results/exp_cd_recognition.json]

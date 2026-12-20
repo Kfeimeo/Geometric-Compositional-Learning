@@ -1,0 +1,42 @@
+total=-61.28 = seg -34.38 + 0.5*cls -44.32 + 2.0*rel -2.37; unexplained strokes=[]
+Row[head='A' strokes=[0, 1] sym_logp=0.00 subtree_score=-2.37]
+  --Right--> (role logp of head '-': -0.03)
+    Row[head='-' strokes=[2] sym_logp=0.00 subtree_score=-2.34]
+      --Below--> (role logp of head '-': -0.66)
+        Row[head='-' strokes=[3] sym_logp=-0.00 subtree_score=0.00]
+      --Right--> (role logp of head 'a': -0.00)
+        Row[head='a' strokes=[4] sym_logp=-0.00 subtree_score=-1.68]
+          --Sup--> (role logp of head '\\alpha': -0.00)
+            Row[head='\\alpha' strokes=[5] sym_logp=0.00 subtree_score=-0.03]
+              --Sub--> (role logp of head '1': -0.00)
+                Row[head='1' strokes=[6] sym_logp=-0.05 subtree_score=0.00]
+              --Right--> (role logp of head '\\ldots': -0.00)
+                Row[head='\\ldots' strokes=[7, 8, 9] sym_logp=0.00 subtree_score=-0.03]
+                  --Right--> (role logp of head '\\alpha': -0.00)
+                    Row[head='\\alpha' strokes=[10] sym_logp=0.00 subtree_score=-0.03]
+                      --Sub--> (role logp of head 'n': -0.03)
+                        Row[head='n' strokes=[11] sym_logp=-14.84 subtree_score=0.00]
+                      --Right--> (role logp of head '\\gamma': -0.00)
+                        Row[head='\\gamma' strokes=[12] sym_logp=-0.01 subtree_score=0.00]
+          --Right--> (role logp of head '\\alpha': -0.02)
+            Row[head='\\alpha' strokes=[13] sym_logp=0.00 subtree_score=-1.63]
+              --Sub--> (role logp of head '1': -0.00)
+                Row[head='1' strokes=[14] sym_logp=-7.70 subtree_score=0.00]
+              --Right--> (role logp of head '\\gamma': -0.00)
+                Row[head='\\gamma' strokes=[15] sym_logp=-0.00 subtree_score=-1.63]
+                  --Sub--> (role logp of head '\\alpha': -0.00)
+                    Row[head='\\alpha' strokes=[16] sym_logp=0.00 subtree_score=-0.00]
+                      --Sub--> (role logp of head '2': -0.00)
+                        Row[head='2' strokes=[17] sym_logp=-0.00 subtree_score=0.00]
+                  --Below--> (role logp of head '-': -0.49)
+                    Row[head='-' strokes=[18] sym_logp=-3.70 subtree_score=-0.00]
+                      --Right--> (role logp of head '-': -0.00)
+                        Row[head='-' strokes=[19] sym_logp=-3.70 subtree_score=-0.00]
+                          --Right--> (role logp of head '-': -0.00)
+                            Row[head='-' strokes=[20] sym_logp=-3.70 subtree_score=0.00]
+                  --Right--> (role logp of head '\\gamma': -0.00)
+                    Row[head='\\gamma' strokes=[21] sym_logp=-0.00 subtree_score=-0.10]
+                      --Sub--> (role logp of head '\\alpha': -0.00)
+                        Row[head='\\alpha' strokes=[22] sym_logp=-0.00 subtree_score=-0.09]
+                          --Sub--> (role logp of head '2': -0.09)
+                            Row[head='2' strokes=[23] sym_logp=-10.61 subtree_score=0.00]

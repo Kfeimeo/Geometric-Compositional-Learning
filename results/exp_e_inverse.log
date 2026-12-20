@@ -1,0 +1,39 @@
+( hybrid inverse (A+B+C)                        final=1.666548 it=    4 t=0.077s to1%=1
+( GD fixed lr=0.001 (best of grid)              final=102.401869 it= 3000 t=3.587s to1%=None
+( normalized GD L2 + line search                final=77.693626 it= 3000 t=3.763s to1%=None
+( normalized GD L1 (coordinate)                 final=187.741204 it= 3000 t=3.643s to1%=None
+( normalized GD Linf (sign)                     final=78.532663 it= 3000 t=3.685s to1%=None
+( normalized GD weighted (diag GN metric)       final=4.609193 it= 3000 t=4.979s to1%=None
+( normalized GD L2 + dimension scales           final=4.609193 it= 3000 t=3.761s to1%=None
+( normalized GD L2 + trust region 0.5           final=79.887859 it= 3000 t=3.777s to1%=None
+( damped Gauss-Newton (LM)                      final=1.666548 it=    7 t=4.707s to1%=4
+( pseudo-inverse GN (undamped, min-norm)        final=1.666548 it=   11 t=1.564s to1%=4
+( {'n_params': 172, 'n_residuals': 2560, 'initial_loss': 64729.23365483448, 'best_loss': 1.666547658558461, 'rms_residual_units_at_best': 0.05102921434333078, 'jacobian_null_dim_at_solution(sv<1e-9*max)': 4, 'loss_change_along_gauge_orbit': 1.1102230246251565e-15}
+2 hybrid inverse (A+B+C)                        final=11.111708 it=    8 t=0.001s to1%=2
+2 GD fixed lr=0.0003 (best of grid)             final=49.401238 it= 3000 t=3.557s to1%=None
+2 normalized GD L2 + line search                final=48.975399 it= 3000 t=3.808s to1%=None
+2 normalized GD L1 (coordinate)                 final=50.238063 it= 3000 t=3.795s to1%=None
+2 normalized GD Linf (sign)                     final=46.382728 it= 3000 t=3.715s to1%=None
+2 normalized GD weighted (diag GN metric)       final=22.406457 it= 3000 t=12.297s to1%=None
+2 normalized GD L2 + dimension scales           final=22.406457 it= 3000 t=3.936s to1%=None
+2 normalized GD L2 + trust region 0.5           final=48.986557 it= 3000 t=3.755s to1%=None
+2 damped Gauss-Newton (LM)                      final=11.111708 it=   13 t=3.422s to1%=3
+2 pseudo-inverse GN (undamped, min-norm)        final=11.111708 it=   24 t=0.633s to1%=3
+2 {'n_params': 172, 'n_residuals': 2560, 'initial_loss': 81065.42174248939, 'best_loss': 11.11170811222754, 'rms_residual_units_at_best': 0.131765108907311, 'jacobian_null_dim_at_solution(sv<1e-9*max)': 4, 'loss_change_along_gauge_orbit': 3.552713678800501e-15}
+S hybrid inverse (A+B+C)                        final=19.556152 it=    6 t=0.001s to1%=1
+S GD fixed lr=0.003 (best of grid)              final=19.556170 it= 3000 t=3.660s to1%=1295
+S normalized GD L2 + line search                final=19.556278 it= 3000 t=3.797s to1%=1507
+S normalized GD L1 (coordinate)                 final=92.052906 it= 3000 t=3.792s to1%=None
+S normalized GD Linf (sign)                     final=28.842955 it= 3000 t=3.633s to1%=None
+S normalized GD weighted (diag GN metric)       final=19.556152 it= 2211 t=3.638s to1%=356
+S normalized GD L2 + dimension scales           final=19.556152 it= 2238 t=2.688s to1%=356
+S normalized GD L2 + trust region 0.5           final=19.556383 it= 3000 t=3.695s to1%=1573
+S damped Gauss-Newton (LM)                      final=19.556152 it=   11 t=0.278s to1%=3
+S pseudo-inverse GN (undamped, min-norm)        final=19.556152 it=   18 t=0.432s to1%=3
+S {'n_params': 172, 'n_residuals': 2560, 'initial_loss': 9880.261014177277, 'best_loss': 19.556152320462825, 'rms_residual_units_at_best': 0.1748041418294291, 'jacobian_null_dim_at_solution(sv<1e-9*max)': 4, 'loss_change_along_gauge_orbit': 0.0}
+{'chain': 'wide-narrow-wide 6>3>6>4', 'trials': 200, 'greville_holds_frac(first two layers)': 1.0, 'median |(AB)^+ - B^+A^+|': 6.432759423487369e-16, 'mean residual global': 0.8641854116835707, 'mean residual layerwise': 1.577493578817127, 'mean residual reachable-propagation': 0.8641854116835708, 'max |x_reachable - x_global|': 4.3391588393924726e-14}
+{'chain': 'full-rank square 5>5>5', 'trials': 200, 'greville_holds_frac(first two layers)': 1.0, 'median |(AB)^+ - B^+A^+|': 1.9423967438585092e-14, 'mean residual global': 4.188312799882056e-14, 'mean residual layerwise': 5.765018751072624e-14, 'mean residual reachable-propagation': 1.556364381357508e-13, 'max |x_reachable - x_global|': 8.216516811373224e-10}
+{'chain': 'expanding 3>5>8', 'trials': 200, 'greville_holds_frac(first two layers)': 0.0, 'median |(AB)^+ - B^+A^+|': 0.420761460177561, 'mean residual global': 2.1450678837728474, 'mean residual layerwise': 2.577962862399456, 'mean residual reachable-propagation': 2.1450678837728474, 'max |x_reachable - x_global|': 2.4190699901866684e-14}
+{'chain': 'contracting 8>5>3', 'trials': 200, 'greville_holds_frac(first two layers)': 0.0, 'median |(AB)^+ - B^+A^+|': 0.42407219230895843, 'mean residual global': 1.2895265425350938e-15, 'mean residual layerwise': 2.25616985487053e-15, 'mean residual reachable-propagation': 4.4781674486197376e-15, 'max |x_reachable - x_global|': 1.0150807311005852e-14}
+{'chain': 'bottleneck 6>2>6', 'trials': 200, 'greville_holds_frac(first two layers)': 1.0, 'median |(AB)^+ - B^+A^+|': 2.1192053871771183e-16, 'mean residual global': 1.9288537889854647, 'mean residual layerwise': 1.9288537889854647, 'mean residual reachable-propagation': 1.9288537889854647, 'max |x_reachable - x_global|': 1.4070735527434515e-15}
+[saved results/exp_e_inverse.json]

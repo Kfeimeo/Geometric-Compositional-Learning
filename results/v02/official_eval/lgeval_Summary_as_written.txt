@@ -1,0 +1,67 @@
+LgEval Evaluation Summary
+Sat Dec 19 15:45:59 2026
+
+LgEval Output Directory: Results_pred_lg
+* Output Label Graphs Dir:       /tmp/claude-0/s/072301340496/scratchpad/pred_lg
+* Ground Truth Label Graphs Dir: /home/user/data/crohme23/TC11_CROHME23/SymLG/val/CROHME2023_val
+
+****  PRIMITIVES   **************************************************************
+
+  Directed   Rate(%)     Total   Correct    Errors    SegErr     ClErr    RelErr
+---------------------------------------------------------------------------------
+     Nodes     28.16      7863      2214      5649
+     Edges     97.38    159648    155465      4183         0         0      4183
+
+     Total     94.13    167511    157679      9832
+
+
+Undirected   Rate(%)     Total   Correct    Errors    SegErr     ClErr    RelErr
+---------------------------------------------------------------------------------
+     Nodes     28.16      7863      2214      5649
+Node Pairs     94.76     79824     75641      4183         0         0      4183
+
+     Total     88.79     87687     77855      9832
+
+     SegErr: merge/split   ClErr: valid merge class error   RelErr: relation error
+
+
+****  OBJECTS   **************************************************************************
+
+           Recall(%)   Prec(%) 2RP/(R+P)   Targets   Correct  FalseNeg *Detected *FalsePos
+------------------------------------------------------------------------------------------
+   Objects     65.08     62.50     63.76      5655      3680      1975      5888      2208
+ + Classes     39.36     37.81     38.57      5655      2226      3429      5888      3662
+ Class/Det     60.49                          3680      2226
+
+ Relations     61.27     58.60     59.91      5100      3125      1975      5333      2208
+ + Classes     61.27     58.60     59.91      5100      3125      1975      5333      2208
+ Class/Det    100.00                          3125      3125
+
+     2RP/(R+P): harmonic mean (f-measure) for (R)ecall and (P)recision
+     Class/Det: (correct detection and classification) / correct detection
+
+
+****  FILES  ***************************************
+
+             Rate(%)     Total   Correct    Errors
+---------------------------------------------------
+   Objects     24.32       555       135       420
+ + Classes     14.59       555        81       474
+ Class/Det     60.00       135        81          
+
+ Relations     24.32       555       135       420
+ + Classes     24.32       555       135       420
+ Class/Det    100.00       135       135          
+
+ Structure     24.32       555       135       420
+ + Classes     14.59       555        81       474    *Final
+ Class/Det     60.00       135        81          
+
+
+****  LABEL ERROR HISTOGRAM (Dir. Edges, D_B)  ****
+
+                   0         1         2         3         4         5        >5
+----------------------------------------------------------------------------------
+Num. Files        81        39         7        13        18         9       388
+Cum. Files        81       120       127       140       158       167       555
+

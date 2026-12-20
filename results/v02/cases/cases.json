@@ -1,0 +1,1041 @@
+{
+ "systems": {
+  "best": "K7_K4d",
+  "base": "K4d",
+  "inverse": "K7_K4d"
+ },
+ "cases": [
+  {
+   "case": "A",
+   "title": "Same geometry, different result",
+   "sample_id": "form_058_E463",
+   "subset": "CROHME2023_val",
+   "figure": "case_A_form_058_E463.png",
+   "ground_truth_latex": "h_{xy}\\neq0",
+   "n_strokes": 8,
+   "failure_reason": "Exact subdivision leaves the centerline unchanged (Hausdorff distance at floating-point level) but v0.1's primitive-count, zone-direction and density features are sums over primitives with 9 sample points each, so the classifier posteriors move and the K-best segmentation / labels change.",
+   "system": "v0.1 (K0)",
+   "geometry": {
+    "chamfer": 1.2004094447756403e-15,
+    "hausdorff": 3.614624287906422e-15,
+    "n_prims_before": 13,
+    "n_prims_after": 26
+   },
+   "before": {
+    "prediction": "h _ { x y } \\neq 0",
+    "top_candidates": [
+     [
+      -1.6,
+      "h _ { x y } \\neq 0"
+     ],
+     [
+      -3.93,
+      "h x y \\neq 0"
+     ],
+     [
+      -5.08,
+      "h _ { x y } - + 0"
+     ],
+     [
+      -5.82,
+      "h _ { x y } ^ { - } + 0"
+     ],
+     [
+      -6.37,
+      "h x y ^ { - } + 0"
+     ]
+    ],
+    "energy": {},
+    "total": -1.597,
+    "unexplained_strokes": [],
+    "symbols": [
+     [
+      "h",
+      [
+       0
+      ],
+      -0.0
+     ],
+     [
+      "x",
+      [
+       1,
+       2
+      ],
+      -0.0
+     ],
+     [
+      "y",
+      [
+       3
+      ],
+      -0.0
+     ],
+     [
+      "\\neq",
+      [
+       4,
+       5,
+       6
+      ],
+      0.0
+     ],
+     [
+      "0",
+      [
+       7
+      ],
+      -0.0
+     ]
+    ],
+    "key_predicates": [
+     "total=-1.60 = seg -0.88 + 0.5*cls -0.00 + 2.0*rel -0.36; unexplained strokes=[]",
+     "Row[head='h' strokes=[0] sym_logp=-0.00 subtree_score=-0.36]",
+     "  --Sub--> (role logp of head 'x': -0.27)",
+     "    Row[head='x' strokes=[1, 2] sym_logp=-0.00 subtree_score=-0.07]",
+     "      --Right--> (role logp of head 'y': -0.07)",
+     "        Row[head='y' strokes=[3] sym_logp=-0.00 subtree_score=0.00]",
+     "  --Right--> (role logp of head '\\\\neq': -0.00)",
+     "    Row[head='\\\\neq' strokes=[4, 5, 6] sym_logp=0.00 subtree_score=-0.00]",
+     "      --Right--> (role logp of head '0': -0.00)",
+     "        Row[head='0' strokes=[7] sym_logp=-0.00 subtree_score=0.00]"
+    ]
+   },
+   "after": {
+    "prediction": "\\lim \\neq 0",
+    "top_candidates": [
+     [
+      -5.28,
+      "\\lim \\neq 0"
+     ],
+     [
+      -5.73,
+      "h _ { x y } \\neq 0"
+     ],
+     [
+      -6.53,
+      "\\log y \\neq 0"
+     ],
+     [
+      -8.08,
+      "h x y \\neq 0"
+     ]
+    ],
+    "energy": {},
+    "total": -7.018,
+    "unexplained_strokes": [],
+    "symbols": [
+     [
+      "\\lim",
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      -3.52
+     ],
+     [
+      "\\neq",
+      [
+       4,
+       5,
+       6
+      ],
+      0.0
+     ],
+     [
+      "0",
+      [
+       7
+      ],
+      -0.0
+     ]
+    ],
+    "key_predicates": [
+     "total=-7.02 = seg -5.26 + 0.5*cls -3.52 + 2.0*rel -0.00; unexplained strokes=[]",
+     "Row[head='\\\\lim' strokes=[0, 1, 2, 3] sym_logp=-3.52 subtree_score=-0.00]",
+     "  --Right--> (role logp of head '\\\\neq': -0.00)",
+     "    Row[head='\\\\neq' strokes=[4, 5, 6] sym_logp=0.00 subtree_score=-0.00]",
+     "      --Right--> (role logp of head '0': -0.00)",
+     "        Row[head='0' strokes=[7] sym_logp=-0.00 subtree_score=0.00]"
+    ]
+   }
+  },
+  {
+   "case": "B",
+   "title": "Different stroke segmentation, formula still correct (controlled)",
+   "sample_id": "form_045_E357",
+   "subset": "CROHME2023_val",
+   "figure": "case_B_form_045_E357.png",
+   "ground_truth_latex": "x^4 - x^8",
+   "n_strokes": 8,
+   "failure_reason": "No natural instance exists: among the correct dev predictions of K7_K4d, 0 use a stroke grouping that differs from the annotation. The controlled counterpart is shown: the writer's strokes are replaced by twice as many strokes with identical geometry; the system groups the pieces back into the same symbols because its symbol features are additive line integrals over the support.",
+   "system": "K2dw_t",
+   "natural_instances": 0,
+   "before": {
+    "prediction": "x ^ { 4 } - x ^ { 8 }",
+    "top_candidates": [
+     [
+      -0.48,
+      "x ^ { 4 } - x ^ { 8 }"
+     ],
+     [
+      -0.73,
+      "x ^ { c 1 } - x ^ { 8 }"
+     ],
+     [
+      -7.54,
+      "x ^ { 4 } - 3 C ^ { 8 }"
+     ]
+    ],
+    "energy": {
+     "seg": -0.476,
+     "cls": -0.0,
+     "rel": -0.004,
+     "rec": 0.0
+    },
+    "total": -0.483,
+    "unexplained_strokes": [],
+    "symbols": [
+     [
+      "x",
+      [
+       0,
+       1
+      ],
+      0.0
+     ],
+     [
+      "4",
+      [
+       2,
+       3
+      ],
+      0.0
+     ],
+     [
+      "-",
+      [
+       4
+      ],
+      -0.0
+     ],
+     [
+      "x",
+      [
+       5,
+       6
+      ],
+      0.0
+     ],
+     [
+      "8",
+      [
+       7
+      ],
+      0.0
+     ]
+    ],
+    "key_predicates": [
+     "total=-0.48 = seg -0.48 + 0.5*cls -0.00 + 2.0*rel -0.00 + 0.0*rec 0.00; unexplained=[]",
+     "Row[head='x' strokes=[0, 1] sym_logp=0.00 subtree_score=-0.00]",
+     "  --Sup--> (role logp of head '4': -0.00)",
+     "    Row[head='4' strokes=[2, 3] sym_logp=0.00 subtree_score=0.00]",
+     "  --Right--> (role logp of head '-': -0.00)",
+     "    Row[head='-' strokes=[4] sym_logp=-0.00 subtree_score=-0.00]",
+     "      --Right--> (role logp of head 'x': -0.00)",
+     "        Row[head='x' strokes=[5, 6] sym_logp=0.00 subtree_score=-0.00]",
+     "          --Sup--> (role logp of head '8': -0.00)",
+     "            Row[head='8' strokes=[7] sym_logp=0.00 subtree_score=0.00]"
+    ]
+   },
+   "after": {
+    "prediction": "x ^ { 4 } - x ^ { 8 }",
+    "top_candidates": [
+     [
+      3.35,
+      "x ^ { 4 } - x ^ { 8 }"
+     ],
+     [
+      3.02,
+      "x ^ { c 1 } - x ^ { 8 }"
+     ],
+     [
+      1.42,
+      "x ^ { 4 } - - x ^ { 8 }"
+     ]
+    ],
+    "energy": {
+     "seg": 3.354,
+     "cls": -0.0,
+     "rel": -0.004,
+     "rec": 0.0
+    },
+    "total": 3.346,
+    "unexplained_strokes": [],
+    "symbols": [
+     [
+      "x",
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      0.0
+     ],
+     [
+      "4",
+      [
+       4,
+       5,
+       6,
+       7
+      ],
+      -0.0
+     ],
+     [
+      "-",
+      [
+       8,
+       9
+      ],
+      -0.0
+     ],
+     [
+      "x",
+      [
+       10,
+       11,
+       12,
+       13
+      ],
+      0.0
+     ],
+     [
+      "8",
+      [
+       14,
+       15
+      ],
+      -0.0
+     ]
+    ],
+    "key_predicates": [
+     "total=3.35 = seg 3.35 + 0.5*cls -0.00 + 2.0*rel -0.00 + 0.0*rec 0.00; unexplained=[]",
+     "Row[head='x' strokes=[0, 1, 2, 3] sym_logp=0.00 subtree_score=-0.00]",
+     "  --Sup--> (role logp of head '4': -0.00)",
+     "    Row[head='4' strokes=[4, 5, 6, 7] sym_logp=-0.00 subtree_score=0.00]",
+     "  --Right--> (role logp of head '-': -0.00)",
+     "    Row[head='-' strokes=[8, 9] sym_logp=-0.00 subtree_score=-0.00]",
+     "      --Right--> (role logp of head 'x': -0.00)",
+     "        Row[head='x' strokes=[10, 11, 12, 13] sym_logp=0.00 subtree_score=-0.00]",
+     "          --Sup--> (role logp of head '8': -0.00)",
+     "            Row[head='8' strokes=[14, 15] sym_logp=-0.00 subtree_score=0.00]"
+    ]
+   }
+  },
+  {
+   "case": "C",
+   "title": "Correct segmentation pruned by the top-3 beam",
+   "sample_id": "form_046_E363",
+   "subset": "CROHME2023_val",
+   "figure": "case_C_form_046_E363.png",
+   "ground_truth_latex": "da = \\sin^3 \\theta d\\theta",
+   "n_strokes": 15,
+   "failure_reason": "The annotated grouping is representable and is ranked 8 by the local segmentation score, but only the 3 best segmentations are passed to the parser, so the correct interpretation is never scored globally.",
+   "system": "K0r (v0.1 configuration)",
+   "gt_seg_rank": 8,
+   "result": {
+    "prediction": "o ( 0 ( ^ { = \\sin ^ { 3 } \\theta _ { 0 } ( \\theta }",
+    "top_candidates": [
+     [
+      -1.73,
+      "o ( 0 ( ^ { = \\sin ^ { 3 } \\theta _ { 0 } ( \\theta }"
+     ],
+     [
+      -2.1,
+      "0 ( a = \\sin ^ { 3 } \\theta _ { 0 } ( \\theta"
+     ],
+     [
+      -2.71,
+      "0 ( 0 ( ^ { = \\sin ^ { 3 } \\theta d \\theta }"
+     ]
+    ],
+    "energy": {
+     "seg": -1.341,
+     "cls": -0.553,
+     "rel": -0.057,
+     "rec": 0.0
+    },
+    "total": -8.282,
+    "unexplained_strokes": [],
+    "symbols": [
+     [
+      "o",
+      [
+       0
+      ],
+      -13.12
+     ],
+     [
+      "(",
+      [
+       1
+      ],
+      -0.0
+     ],
+     [
+      "0",
+      [
+       2
+      ],
+      -0.0
+     ],
+     [
+      "(",
+      [
+       3
+      ],
+      -0.0
+     ],
+     [
+      "=",
+      [
+       4,
+       5
+      ],
+      0.0
+     ],
+     [
+      "\\sin",
+      [
+       6,
+       7,
+       8,
+       9
+      ],
+      -0.24
+     ],
+     [
+      "3",
+      [
+       10
+      ],
+      -0.0
+     ],
+     [
+      "\\theta",
+      [
+       11
+      ],
+      0.0
+     ],
+     [
+      "0",
+      [
+       12
+      ],
+      -0.0
+     ],
+     [
+      "(",
+      [
+       13
+      ],
+      -0.0
+     ],
+     [
+      "\\theta",
+      [
+       14
+      ],
+      -0.31
+     ]
+    ],
+    "key_predicates": [
+     "total=-8.28 = seg -1.34 + 0.5*cls -13.67 + 2.0*rel -0.05 + 0.0*rec 0.00; unexplained=[]",
+     "Row[head='o' strokes=[0] sym_logp=-13.12 subtree_score=-0.05]",
+     "  --Right--> (role logp of head '(': -0.00)",
+     "    Row[head='(' strokes=[1] sym_logp=-0.00 subtree_score=-0.05]",
+     "      --Right--> (role logp of head '0': -0.00)",
+     "        Row[head='0' strokes=[2] sym_logp=-0.00 subtree_score=-0.05]",
+     "          --Right--> (role logp of head '(': -0.00)",
+     "            Row[head='(' strokes=[3] sym_logp=-0.00 subtree_score=-0.05]",
+     "              --Sup--> (role logp of head '=': -0.00)",
+     "                Row[head='=' strokes=[4, 5] sym_logp=0.00 subtree_score=-0.05]",
+     "                  --Right--> (role logp of head '\\\\sin': -0.00)",
+     "                    Row[head='\\\\sin' strokes=[6, 7, 8, 9] sym_logp=-0.24 subtree_score=-0.05]",
+     "                      --Sup--> (role logp of head '3': -0.01)",
+     "                        Row[head='3' strokes=[10] sym_logp=-0.00 subtree_score=0.00]"
+    ]
+   }
+  },
+  {
+   "case": "D",
+   "title": "Correct candidate exists, ranking fails",
+   "sample_id": "form_048_E380",
+   "subset": "CROHME2023_val",
+   "figure": "case_D_form_048_E380.png",
+   "ground_truth_latex": "\\frac{9}{7}",
+   "n_strokes": 4,
+   "failure_reason": "The correct interpretation was generated and parsed but loses by 0.61; the largest weighted gap is in the 'seg' term (seg = segmentation/pair score, cls = symbol log-posteriors, rel = layout).",
+   "system": "K7_K4d",
+   "correct_candidate": {
+    "latex": "\\frac { 9 } { 7 }",
+    "total": -1.239,
+    "energy": {
+     "seg": -1.239,
+     "cls": -0.0,
+     "rel": -0.0,
+     "rec": 0.0
+    },
+    "rank": 5
+   },
+   "result": {
+    "prediction": "= ^ { 9 }",
+    "top_candidates": [
+     [
+      -0.63,
+      "= ^ { 9 }"
+     ],
+     [
+      -1.03,
+      "g _ { 7 }"
+     ],
+     [
+      -1.03,
+      "g _ { 7 }"
+     ],
+     [
+      -1.03,
+      "g _ { 7 }"
+     ],
+     [
+      -1.24,
+      "\\frac { 9 } { 7 }"
+     ]
+    ],
+    "energy": {
+     "seg": -0.59,
+     "cls": -0.0,
+     "rel": -0.018,
+     "rec": 0.0
+    },
+    "total": -0.627,
+    "unexplained_strokes": [],
+    "symbols": [
+     [
+      "9",
+      [
+       0
+      ],
+      -0.0
+     ],
+     [
+      "=",
+      [
+       1,
+       2,
+       3
+      ],
+      -0.0
+     ]
+    ],
+    "key_predicates": [
+     "total=-0.63 = seg -0.59 + 0.5*cls -0.00 + 2.0*rel -0.02 + 0.0*rec 0.00; unexplained=[]",
+     "Row[head='=' strokes=[1, 2, 3] sym_logp=-0.00 subtree_score=-0.02]",
+     "  --Sup--> (role logp of head '9': -0.02)",
+     "    Row[head='9' strokes=[0] sym_logp=-0.00 subtree_score=0.00]"
+    ]
+   }
+  },
+  {
+   "case": "E",
+   "title": "High-level parse corrects the low-level segmentation",
+   "sample_id": "form_069_E551",
+   "subset": "CROHME2023_val",
+   "figure": "case_E_form_069_E551.png",
+   "ground_truth_latex": "\\frac{1}{3!1!}",
+   "n_strokes": 8,
+   "failure_reason": "High-level feedback changed the low-level grouping (stroke 1: bar with 1 strokes above and 4 below); the constrained re-search produced a cover with better TOTAL energy that is correct.",
+   "system": "K7_K4d",
+   "inverse_log": [
+    {
+     "op": "frac",
+     "why": "stroke 1: bar with 1 strokes above and 4 below",
+     "new_support": false,
+     "feasible": 3,
+     "energy_before": -1.7079476264931084,
+     "accepted": true,
+     "energy_after": -1.4870509064227915,
+     "modification": "{'before': [((0, 1), '+')], 'after': [((1,), '-')]}"
+    }
+   ],
+   "before": {
+    "prediction": "+ _ { 3 ! 1 ! }",
+    "top_candidates": [
+     [
+      -1.71,
+      "+ _ { 3 ! 1 ! }"
+     ],
+     [
+      -2.42,
+      "= ^ { 1 } _ { 3 } . 1 !"
+     ],
+     [
+      -3.78,
+      "+ _ { . } _ { 3 ^ { 1 1 ! } }"
+     ],
+     [
+      -3.92,
+      "+ { . } _ { 3 ^ { 1 1 ! } }"
+     ],
+     [
+      -4.3,
+      "= 3 ^ { 1 } . 1 !"
+     ]
+    ],
+    "energy": {
+     "seg": -0.599,
+     "cls": -0.0,
+     "rel": -0.555,
+     "rec": 0.0
+    },
+    "total": -1.708,
+    "unexplained_strokes": [],
+    "symbols": [
+     [
+      "+",
+      [
+       0,
+       1
+      ],
+      -0.0
+     ],
+     [
+      "3",
+      [
+       2
+      ],
+      0.0
+     ],
+     [
+      "!",
+      [
+       3,
+       4
+      ],
+      0.0
+     ],
+     [
+      "1",
+      [
+       5
+      ],
+      0.0
+     ],
+     [
+      "!",
+      [
+       6,
+       7
+      ],
+      0.0
+     ]
+    ],
+    "key_predicates": [
+     "total=-1.71 = seg -0.60 + 0.5*cls -0.00 + 2.0*rel -0.55 + 0.0*rec 0.00; unexplained=[]",
+     "Row[head='+' strokes=[0, 1] sym_logp=-0.00 subtree_score=-0.55]",
+     "  --Sub--> (role logp of head '3': -0.17)",
+     "    Row[head='3' strokes=[2] sym_logp=0.00 subtree_score=-0.07]",
+     "      --Right--> (role logp of head '!': -0.01)",
+     "        Row[head='!' strokes=[3, 4] sym_logp=0.00 subtree_score=-0.06]",
+     "          --Right--> (role logp of head '1': -0.06)",
+     "            Row[head='1' strokes=[5] sym_logp=0.00 subtree_score=-0.00]",
+     "              --Right--> (role logp of head '!': -0.00)",
+     "                Row[head='!' strokes=[6, 7] sym_logp=0.00 subtree_score=0.00]"
+    ]
+   },
+   "after": {
+    "prediction": "\\frac { 1 } { 3 ! 1 ! }",
+    "top_candidates": [
+     [
+      -1.71,
+      "+ _ { 3 ! 1 ! }"
+     ],
+     [
+      -1.88,
+      "\\frac { 1 _ { . } } { 3 ^ { 1 1 ! } }"
+     ],
+     [
+      -2.42,
+      "= ^ { 1 } _ { 3 } . 1 !"
+     ],
+     [
+      -2.42,
+      "= ^ { 1 } _ { 3 } . 1 !"
+     ],
+     [
+      -3.0,
+      "\\div _ { 3 } 1 _ { . } _ { 1 }"
+     ]
+    ],
+    "energy": {
+     "seg": -1.345,
+     "cls": -0.0,
+     "rel": -0.071,
+     "rec": 0.0
+    },
+    "total": -1.487,
+    "unexplained_strokes": [],
+    "symbols": [
+     [
+      "1",
+      [
+       0
+      ],
+      0.0
+     ],
+     [
+      "-",
+      [
+       1
+      ],
+      -0.0
+     ],
+     [
+      "3",
+      [
+       2
+      ],
+      0.0
+     ],
+     [
+      "!",
+      [
+       3,
+       4
+      ],
+      0.0
+     ],
+     [
+      "1",
+      [
+       5
+      ],
+      0.0
+     ],
+     [
+      "!",
+      [
+       6,
+       7
+      ],
+      0.0
+     ]
+    ],
+    "key_predicates": [
+     "total=-1.49 = seg -1.34 + 0.5*cls -0.00 + 2.0*rel -0.07 + 0.0*rec 0.00; unexplained=[]",
+     "Row[head='-' strokes=[1] sym_logp=-0.00 subtree_score=-0.07]",
+     "  --Above--> (role logp of head '1': -0.00)",
+     "    Row[head='1' strokes=[0] sym_logp=0.00 subtree_score=0.00]",
+     "  --Below--> (role logp of head '3': -0.00)",
+     "    Row[head='3' strokes=[2] sym_logp=0.00 subtree_score=-0.07]",
+     "      --Right--> (role logp of head '!': -0.01)",
+     "        Row[head='!' strokes=[3, 4] sym_logp=0.00 subtree_score=-0.06]",
+     "          --Right--> (role logp of head '1': -0.06)",
+     "            Row[head='1' strokes=[5] sym_logp=0.00 subtree_score=-0.00]",
+     "              --Right--> (role logp of head '!': -0.00)",
+     "                Row[head='!' strokes=[6, 7] sym_logp=0.00 subtree_score=0.00]"
+    ]
+   }
+  },
+  {
+   "case": "F",
+   "title": "High-level constraint introduces an error",
+   "sample_id": "form_076_E603",
+   "subset": "CROHME2023_val",
+   "figure": "case_F_form_076_E603.png",
+   "ground_truth_latex": "\\left[\\sin(\\pi j)\\right]^{-1}",
+   "n_strokes": 15,
+   "failure_reason": "High-level feedback changed the low-level grouping (forced-candidate move accepted ({'tried': 16, 'accepted': 1}); no unapply constraint was accepted); the constrained re-search produced a cover with better TOTAL energy that is wrong - the locally better-scoring grouping was not the intended one.",
+   "system": "K7_K4d",
+   "inverse_log": [],
+   "before": {
+    "prediction": "[ \\sin ( \\pi j ) ] ^ { - 1 }",
+    "top_candidates": [
+     [
+      -2.58,
+      "[ \\sin ( \\pi j ) ] ^ { - 1 }"
+     ],
+     [
+      -2.74,
+      "[ s \\sin ( \\pi j ) ] ^ { - 1 }"
+     ],
+     [
+      -4.16,
+      "[ s _ { 1 } u ( \\pi j ) ] ^ { - 1 }"
+     ]
+    ],
+    "energy": {
+     "seg": -1.607,
+     "cls": -0.0,
+     "rel": -0.489,
+     "rec": 0.0
+    },
+    "total": -2.585,
+    "unexplained_strokes": [],
+    "symbols": [
+     [
+      "[",
+      [
+       0
+      ],
+      0.0
+     ],
+     [
+      "\\sin",
+      [
+       1,
+       2,
+       3,
+       4
+      ],
+      -0.0
+     ],
+     [
+      "(",
+      [
+       5
+      ],
+      0.0
+     ],
+     [
+      "\\pi",
+      [
+       6,
+       7,
+       8
+      ],
+      0.0
+     ],
+     [
+      "j",
+      [
+       9,
+       10
+      ],
+      -0.0
+     ],
+     [
+      ")",
+      [
+       11
+      ],
+      -0.0
+     ],
+     [
+      "]",
+      [
+       12
+      ],
+      0.0
+     ],
+     [
+      "-",
+      [
+       13
+      ],
+      -0.0
+     ],
+     [
+      "1",
+      [
+       14
+      ],
+      0.0
+     ]
+    ],
+    "key_predicates": [
+     "total=-2.58 = seg -1.61 + 0.5*cls -0.00 + 2.0*rel -0.49 + 0.0*rec 0.00; unexplained=[]",
+     "Row[head='[' strokes=[0] sym_logp=0.00 subtree_score=-0.49]",
+     "  --Right--> (role logp of head '\\\\sin': -0.00)",
+     "    Row[head='\\\\sin' strokes=[1, 2, 3, 4] sym_logp=-0.00 subtree_score=-0.49]",
+     "      --Right--> (role logp of head '(': -0.00)",
+     "        Row[head='(' strokes=[5] sym_logp=0.00 subtree_score=-0.49]",
+     "          --Right--> (role logp of head '\\\\pi': -0.00)",
+     "            Row[head='\\\\pi' strokes=[6, 7, 8] sym_logp=0.00 subtree_score=-0.49]",
+     "              --Right--> (role logp of head 'j': -0.49)",
+     "                Row[head='j' strokes=[9, 10] sym_logp=-0.00 subtree_score=-0.00]",
+     "                  --Right--> (role logp of head ')': -0.00)",
+     "                    Row[head=')' strokes=[11] sym_logp=-0.00 subtree_score=-0.00]",
+     "                      --Right--> (role logp of head ']': -0.00)",
+     "                        Row[head=']' strokes=[12] sym_logp=0.00 subtree_score=-0.00]"
+    ]
+   },
+   "after": {
+    "prediction": "[ \\sin ( \\sin ^ { 1 } ) ] ^ { - 1 }",
+    "top_candidates": [
+     [
+      -2.39,
+      "[ \\sin ( \\sin ^ { 1 } ) ] ^ { - 1 }"
+     ],
+     [
+      -2.45,
+      "[ \\sin ( - _ { 1 } \\sin ) ] ^ { - 1 }"
+     ],
+     [
+      -2.45,
+      "[ \\sin ( - _ { 1 } \\sin ) ] ^ { - 1 }"
+     ],
+     [
+      -2.58,
+      "[ \\sin ( \\pi j ) ] ^ { - 1 }"
+     ],
+     [
+      -2.58,
+      "[ \\sin ( \\pi j ) ] ^ { - 1 }"
+     ]
+    ],
+    "energy": {
+     "seg": -2.345,
+     "cls": -0.067,
+     "rel": -0.008,
+     "rec": 0.0
+    },
+    "total": -2.394,
+    "unexplained_strokes": [],
+    "symbols": [
+     [
+      "[",
+      [
+       0
+      ],
+      0.0
+     ],
+     [
+      "\\sin",
+      [
+       1,
+       2,
+       3,
+       4
+      ],
+      -0.0
+     ],
+     [
+      "(",
+      [
+       5
+      ],
+      0.0
+     ],
+     [
+      "\\sin",
+      [
+       6,
+       8,
+       9,
+       10
+      ],
+      0.0
+     ],
+     [
+      "1",
+      [
+       7
+      ],
+      -0.07
+     ],
+     [
+      ")",
+      [
+       11
+      ],
+      -0.0
+     ],
+     [
+      "]",
+      [
+       12
+      ],
+      0.0
+     ],
+     [
+      "-",
+      [
+       13
+      ],
+      -0.0
+     ],
+     [
+      "1",
+      [
+       14
+      ],
+      0.0
+     ]
+    ],
+    "key_predicates": [
+     "total=-2.39 = seg -2.34 + 0.5*cls -0.07 + 2.0*rel -0.01 + 0.0*rec 0.00; unexplained=[]",
+     "Row[head='[' strokes=[0] sym_logp=0.00 subtree_score=-0.01]",
+     "  --Right--> (role logp of head '\\\\sin': -0.00)",
+     "    Row[head='\\\\sin' strokes=[1, 2, 3, 4] sym_logp=-0.00 subtree_score=-0.01]",
+     "      --Right--> (role logp of head '(': -0.00)",
+     "        Row[head='(' strokes=[5] sym_logp=0.00 subtree_score=-0.01]",
+     "          --Right--> (role logp of head '\\\\sin': -0.00)",
+     "            Row[head='\\\\sin' strokes=[6, 8, 9, 10] sym_logp=0.00 subtree_score=-0.01]",
+     "              --Sup--> (role logp of head '1': -0.00)",
+     "                Row[head='1' strokes=[7] sym_logp=-0.07 subtree_score=0.00]",
+     "              --Right--> (role logp of head ')': -0.00)",
+     "                Row[head=')' strokes=[11] sym_logp=-0.00 subtree_score=-0.00]",
+     "                  --Right--> (role logp of head ']': -0.00)",
+     "                    Row[head=']' strokes=[12] sym_logp=0.00 subtree_score=-0.00]"
+    ]
+   }
+  },
+  {
+   "case": "G",
+   "title": "Identical pixel reconstruction, different semantics",
+   "sample_id": "form_045_E353",
+   "subset": "CROHME2023_val",
+   "figure": "case_G_form_045_E353.png",
+   "ground_truth_latex": "x\\in C",
+   "n_strokes": 5,
+   "failure_reason": "Both interpretations are complete covers of the same primitives; rendering the explained primitives gives the same image, so an unconstrained reconstruction error cannot prefer either (error 0 for both). Only a prior over what a symbol may look like (template energy) or the layout model separates them.",
+   "system": "K7_K4d",
+   "unconstrained_error": [
+    0.0,
+    0.0
+   ],
+   "interpretations": [
+    {
+     "latex": "3 c \\in c",
+     "total": -0.591
+    },
+    {
+     "latex": "x \\in c",
+     "total": -0.588
+    }
+   ],
+   "ground_truth_matches": [
+    0,
+    0
+   ]
+  }
+ ],
+ "meta": {
+  "git_commit": "3a357b9e7c06efde283586bee5e341ec827cc91c",
+  "git_dirty": false,
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+  "cpu_count": 4,
+  "time": "2026-12-19 18:16:35",
+  "peak_rss_mb_self": 431.08203125,
+  "peak_rss_mb_children": 431.08203125
+ }
+}

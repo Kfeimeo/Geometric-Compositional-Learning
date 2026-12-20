@@ -1,0 +1,76 @@
+{
+ "base": "K2dw",
+ "tuning_set": "val/CROHME2016_test[:300]",
+ "log": [
+  {
+   "what": "start",
+   "rate": 0.3
+  },
+  {
+   "what": "search.unexplained=-8.0",
+   "rate": 0.3,
+   "accepted": false
+  },
+  {
+   "what": "search.unexplained=-20.0",
+   "rate": 0.3,
+   "accepted": false
+  },
+  {
+   "what": "search.lambda_size=0.5",
+   "rate": 0.2733333333333333,
+   "accepted": false
+  },
+  {
+   "what": "search.lambda_size=1.0",
+   "rate": 0.24666666666666667,
+   "accepted": false
+  },
+  {
+   "what": "search.lambda_size=-0.5",
+   "rate": 0.31,
+   "accepted": true
+  },
+  {
+   "what": "w_pair=0.25",
+   "rate": 0.2966666666666667,
+   "accepted": false
+  },
+  {
+   "what": "w_pair=1.0",
+   "rate": 0.2966666666666667,
+   "accepted": false
+  },
+  {
+   "what": "w_cls=0.5",
+   "rate": 0.31,
+   "accepted": false
+  },
+  {
+   "what": "w_cls=2.0",
+   "rate": 0.28,
+   "accepted": false
+  },
+  {
+   "what": "w_rel=0.5",
+   "rate": 0.31,
+   "accepted": false
+  },
+  {
+   "what": "w_rel=2.0",
+   "rate": 0.31,
+   "accepted": false
+  },
+  {
+   "what": "w_lm=1.0",
+   "rate": 0.29,
+   "accepted": false
+  },
+  {
+   "what": "w_lm=3.0",
+   "rate": 0.3,
+   "accepted": false
+  }
+ ],
+ "final_rate_on_tuning_set": 0.31
+}

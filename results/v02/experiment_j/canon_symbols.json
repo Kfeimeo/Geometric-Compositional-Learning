@@ -1,0 +1,65 @@
+{
+ "rows": [
+  {
+   "canon": "corner45+join",
+   "features": "ITR",
+   "n_symbols": 5669,
+   "top1": 0.8689363203386841,
+   "top1_lo": 0.8590859389243275,
+   "top1_hi": 0.8793697326036348
+  },
+  {
+   "canon": "corner45+join",
+   "features": "ITRD",
+   "n_symbols": 5669,
+   "top1": 0.8668195448932793,
+   "top1_lo": 0.8572850567501026,
+   "top1_hi": 0.8772813527060481
+  },
+  {
+   "canon": "corner45+join+dir",
+   "features": "ITR",
+   "n_symbols": 5669,
+   "top1": 0.8689363203386841,
+   "top1_lo": 0.8590859389243275,
+   "top1_hi": 0.8793697326036348
+  },
+  {
+   "canon": "corner45+join+dir",
+   "features": "ITRD",
+   "n_symbols": 5669,
+   "top1": 0.8677015346621979,
+   "top1_lo": 0.85802109573629,
+   "top1_hi": 0.8780072699610291
+  },
+  {
+   "canon": "corner45+join+dir+xorder",
+   "features": "ITR",
+   "n_symbols": 5669,
+   "top1": 0.8689363203386841,
+   "top1_lo": 0.8590859389243275,
+   "top1_hi": 0.8793697326036348
+  },
+  {
+   "canon": "corner45+join+dir+xorder",
+   "features": "ITRD",
+   "n_symbols": 5669,
+   "top1": 0.8659375551243605,
+   "top1_lo": 0.8562820390616268,
+   "top1_hi": 0.8761724403889325
+  }
+ ],
+ "note": "compare with experiment J: J6 (I+T+R, original strokes) and J7 (I+T+R+D)",
+ "meta": {
+  "git_commit": "2b192d64673ef940a98ae681ae4ec3a376439f45",
+  "git_dirty": true,
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+  "cpu_count": 4,
+  "time": "2026-12-20 06:22:18",
+  "peak_rss_mb_self": 1300.6484375,
+  "peak_rss_mb_children": 1300.6484375
+ }
+}

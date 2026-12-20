@@ -1,0 +1,6 @@
+symbols: 39539 17858 unique programs: 18158 8174
+none (fixed primitives)    train_total=2154213 val_total=917770 tok/sym=9.59 lossless=True top1=0.8801
+manual                     train_total=2062165 val_total=878847 tok/sym=9.18 lossless=True top1=0.8741
+auto (mined)               train_total=1891918 val_total=816105 tok/sym=8.52 lossless=True top1=0.8708
+hybrid (manual + mined)    train_total=1880126 val_total=804169 tok/sym=8.40 lossless=True top1=0.8571
+[saved results/exp_f_concepts.json]

@@ -1,0 +1,24 @@
+{'spec': 'corner45+join+dir', 'n_expressions': 12024, 'pieces_per_stroke': 1.7919086913302273, 'gt_symbols_lost_to_cross_symbol_joins': 4, 'n_gt_symbols': 118995, 'pieces_per_symbol_cdf': {'1': 0.22495062817765452, '2': 0.5728055800663894, '3': 0.8263204336316652, '4': 0.9330644144711963, '6': 0.9821421068112105, '8': 0.9939325181730325, '10': 0.9988823059792429, '12': 0.9998655405689315}} 246 s
+registered Cd2w 252 s
+registered Cd2dw 257 s
+registered Cd4d 263 s
+[saved results/v02/experiment_k/canon_stats_corner45_join_dir.json]
+{'spec': 'corner45+join+dir+xorder', 'n_expressions': 12024, 'pieces_per_stroke': 1.7919086913302273, 'gt_symbols_lost_to_cross_symbol_joins': 4, 'n_gt_symbols': 118995, 'pieces_per_symbol_cdf': {'1': 0.22495062817765452, '2': 0.5728055800663894, '3': 0.8263204336316652, '4': 0.9330644144711963, '6': 0.9821421068112105, '8': 0.9939325181730325, '10': 0.9988823059792429, '12': 0.9998655405689315}} 237 s
+registered Cx4 244 s
+registered Cx4d 249 s
+[saved results/v02/experiment_k/canon_stats_corner45_join_dir_xorder.json]
+[saved results/v02/experiment_k/per_expression_Cd2w_CROHME2023_val.csv.gz: 555 rows]
+[saved results/v02/experiment_k/report_Cd2w_CROHME2023_val.json]
+Cd2w {'expression_rate': 0.1694, 'structure_rate': 0.2613, 'seg_f1': 0.8121, 'symbol_recall(seg+label)': 0.7261, 'cand_recall': 0.98, 'oracle_expr_recall(parsed candidates)': 0.2234, 'mean_candidates': 143.0306, 'seconds_median': 0.2959, 'seconds_p95': 0.9719, 'inv_accepted': 0, 'fm_accepted': 0}
+[saved results/v02/experiment_k/per_expression_Cd2dw_CROHME2023_val.csv.gz: 555 rows]
+[saved results/v02/experiment_k/report_Cd2dw_CROHME2023_val.json]
+Cd2dw {'expression_rate': 0.1568, 'structure_rate': 0.2721, 'seg_f1': 0.8172, 'symbol_recall(seg+label)': 0.7389, 'cand_recall': 0.98, 'oracle_expr_recall(parsed candidates)': 0.2126, 'mean_candidates': 143.0306, 'seconds_median': 0.339, 'seconds_p95': 1.1594, 'inv_accepted': 0, 'fm_accepted': 0}
+[saved results/v02/experiment_k/per_expression_Cd4d_CROHME2023_val.csv.gz: 555 rows]
+[saved results/v02/experiment_k/report_Cd4d_CROHME2023_val.json]
+Cd4d {'expression_rate': 0.1586, 'structure_rate': 0.2486, 'seg_f1': 0.7883, 'symbol_recall(seg+label)': 0.7268, 'cand_recall': 0.9409, 'oracle_expr_recall(parsed candidates)': 0.1982, 'mean_candidates': 325.7243, 'seconds_median': 0.516, 'seconds_p95': 3.1994, 'inv_accepted': 0, 'fm_accepted': 0}
+[saved results/v02/experiment_k/per_expression_Cx4_CROHME2023_val.csv.gz: 555 rows]
+[saved results/v02/experiment_k/report_Cx4_CROHME2023_val.json]
+Cx4 {'expression_rate': 0.1459, 'structure_rate': 0.2342, 'seg_f1': 0.7296, 'symbol_recall(seg+label)': 0.68, 'cand_recall': 0.9423, 'oracle_expr_recall(parsed candidates)': 0.182, 'mean_candidates': 316.0973, 'seconds_median': 0.4219, 'seconds_p95': 2.6234, 'inv_accepted': 0, 'fm_accepted': 0}
+[saved results/v02/experiment_k/per_expression_Cx4d_CROHME2023_val.csv.gz: 555 rows]
+[saved results/v02/experiment_k/report_Cx4d_CROHME2023_val.json]
+Cx4d {'expression_rate': 0.1514, 'structure_rate': 0.2396, 'seg_f1': 0.7361, 'symbol_recall(seg+label)': 0.6886, 'cand_recall': 0.9423, 'oracle_expr_recall(parsed candidates)': 0.182, 'mean_candidates': 316.0973, 'seconds_median': 0.527, 'seconds_p95': 3.3488, 'inv_accepted': 0, 'fm_accepted': 0}

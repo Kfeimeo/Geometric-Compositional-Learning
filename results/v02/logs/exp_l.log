@@ -1,0 +1,8 @@
+sup_on_close_paren 10408 88 {'restricted/L0/oracle_seg+label': 0.261, 'restricted/L1/oracle_seg+label': 0.0, 'restricted/L2/oracle_seg+label': 0.295, 'restricted/L3/oracle_seg+label': 0.239, 'full/L0/oracle_seg+label': 0.716, 'full/L1/oracle_seg+label': 0.0, 'full/L2/oracle_seg+label': 0.364, 'full/L3/oracle_seg+label': 0.727}
+sup_on_fraction fewer than 30 held-out test expressions: numbers not reported 0
+sup_on_radical fewer than 30 held-out test expressions: numbers not reported 0
+sub_on_base_in_a/y/n 10402 95 {'restricted/L0/oracle_seg+label': 0.358, 'restricted/L1/oracle_seg+label': 0.032, 'restricted/L2/oracle_seg+label': 0.347, 'restricted/L3/oracle_seg+label': 0.284, 'full/L0/oracle_seg+label': 0.589, 'full/L1/oracle_seg+label': 0.032, 'full/L2/oracle_seg+label': 0.368, 'full/L3/oracle_seg+label': 0.642}
+above_below_of_sum 10608 60 {'restricted/L0/oracle_seg+label': 0.0, 'restricted/L1/oracle_seg+label': 0.0, 'restricted/L2/oracle_seg+label': 0.267, 'restricted/L3/oracle_seg+label': 0.0, 'full/L0/oracle_seg+label': 0.583, 'full/L1/oracle_seg+label': 0.0, 'full/L2/oracle_seg+label': 0.35, 'full/L3/oracle_seg+label': 0.633}
+nesting_depth_ge3 fewer than 30 held-out test expressions: numbers not reported 24
+[saved results/v02/experiment_l/experiment_l.csv: 48 rows]
+[saved results/v02/experiment_l/experiment_l.json]

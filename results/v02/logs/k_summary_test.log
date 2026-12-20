@@ -1,0 +1,8 @@
+[saved results/v02/experiment_k/experiment_k_CROHME2023_test.csv: 6 rows]
+[saved results/v02/experiment_k/experiment_k_CROHME2023_test.json]
+K0             0.2505 0.0 (0.0, 0.0) 0.01
+K2dw_t         0.2919 0.0413 (0.0257, 0.0578) 0.098
+K4             0.241 -0.0096 (-0.0257, 0.0065) 0.088
+K4d            0.2658 0.0152 (0.0, 0.0296) 0.094
+K5_K2dw_t_k10  0.294 0.0435 (0.0274, 0.06) 0.104
+K7_K4d         0.2684 0.0178 (0.0022, 0.0322) 0.107

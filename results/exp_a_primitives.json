@@ -1,0 +1,234 @@
+{
+ "note": "unit = median stroke size of the expression; rms is arc-length aligned",
+ "n_expressions": 280,
+ "rows": [
+  {
+   "types": "Segment",
+   "lambda": 0.25,
+   "strokes": 3979,
+   "rms_units": 0.2121148458105989,
+   "max_err_p50": 0.07714730560614742,
+   "max_err_p95": 0.813755310021654,
+   "prims_per_stroke": 1.9886906257853731,
+   "params_per_stroke": 7.903995978889168,
+   "compression_ratio": 10.422257551669317,
+   "ms_per_stroke": 0.406599868308651,
+   "top1_recall@0.08": 0.5076652425232471,
+   "top3_recall@0.08": 0.5084192008042222,
+   "kinds": {
+    "Segment": 7812,
+    "Dot": 101
+   }
+  },
+  {
+   "types": "Segment",
+   "lambda": 0.5,
+   "strokes": 3979,
+   "rms_units": 0.21219286833104273,
+   "max_err_p50": 0.07845455955853328,
+   "max_err_p95": 0.813755310021654,
+   "prims_per_stroke": 1.954511183714501,
+   "params_per_stroke": 7.76727821060568,
+   "compression_ratio": 10.605707629586488,
+   "ms_per_stroke": 0.3958498047247993,
+   "top1_recall@0.08": 0.5041467705453632,
+   "top3_recall@0.08": 0.5081678813772305,
+   "kinds": {
+    "Segment": 7676,
+    "Dot": 101
+   }
+  },
+  {
+   "types": "Segment",
+   "lambda": 1.0,
+   "strokes": 3979,
+   "rms_units": 0.2124111857757142,
+   "max_err_p50": 0.08295413386054772,
+   "max_err_p95": 0.813755310021654,
+   "prims_per_stroke": 1.898215632068359,
+   "params_per_stroke": 7.5420960040211105,
+   "compression_ratio": 10.922359213595469,
+   "ms_per_stroke": 0.4363902297060354,
+   "top1_recall@0.08": 0.49208343804976123,
+   "top3_recall@0.08": 0.5071626036692636,
+   "kinds": {
+    "Segment": 7452,
+    "Dot": 101
+   }
+  },
+  {
+   "types": "Segment",
+   "lambda": 2.0,
+   "strokes": 3979,
+   "rms_units": 0.21286256578354334,
+   "max_err_p50": 0.08907709970481581,
+   "max_err_p95": 0.813755310021654,
+   "prims_per_stroke": 1.8336265393314903,
+   "params_per_stroke": 7.283739633073637,
+   "compression_ratio": 11.309778483196467,
+   "ms_per_stroke": 0.3266527210354265,
+   "top1_recall@0.08": 0.47147524503644134,
+   "top3_recall@0.08": 0.5054033676803217,
+   "kinds": {
+    "Segment": 7195,
+    "Dot": 101
+   }
+  },
+  {
+   "types": "Segment+Arc",
+   "lambda": 0.25,
+   "strokes": 3979,
+   "rms_units": 0.09022321119389867,
+   "max_err_p50": 0.032942005093661395,
+   "max_err_p95": 0.26804534816380005,
+   "prims_per_stroke": 1.9386780598140236,
+   "params_per_stroke": 8.96757979391807,
+   "compression_ratio": 9.186144274424079,
+   "ms_per_stroke": 2.1280294770042567,
+   "top1_recall@0.08": 0.7841166122141241,
+   "top3_recall@0.08": 0.7853732093490827,
+   "kinds": {
+    "Arc": 5028,
+    "Segment": 2585,
+    "Dot": 101
+   }
+  },
+  {
+   "types": "Segment+Arc",
+   "lambda": 0.5,
+   "strokes": 3979,
+   "rms_units": 0.0906014048125587,
+   "max_err_p50": 0.03626932888928077,
+   "max_err_p95": 0.26804534816380005,
+   "prims_per_stroke": 1.8876602161347071,
+   "params_per_stroke": 8.633827594873084,
+   "compression_ratio": 9.541247016359085,
+   "ms_per_stroke": 2.093431183463167,
+   "top1_recall@0.08": 0.7821060567981905,
+   "top3_recall@0.08": 0.7848705704950992,
+   "kinds": {
+    "Arc": 4512,
+    "Segment": 2898,
+    "Dot": 101
+   }
+  },
+  {
+   "types": "Segment+Arc",
+   "lambda": 1.0,
+   "strokes": 3979,
+   "rms_units": 0.09128838448495785,
+   "max_err_p50": 0.042054078259236946,
+   "max_err_p95": 0.26804534816380005,
+   "prims_per_stroke": 1.8087459160593113,
+   "params_per_stroke": 8.191756722794672,
+   "compression_ratio": 10.056143580303727,
+   "ms_per_stroke": 2.1397219927117903,
+   "top1_recall@0.08": 0.7572254335260116,
+   "top3_recall@0.08": 0.7795928625282734,
+   "kinds": {
+    "Arc": 4009,
+    "Segment": 3087,
+    "Dot": 101
+   }
+  },
+  {
+   "types": "Segment+Arc",
+   "lambda": 2.0,
+   "strokes": 3979,
+   "rms_units": 0.09251445949799254,
+   "max_err_p50": 0.05036943378243514,
+   "max_err_p95": 0.26804534816380005,
+   "prims_per_stroke": 1.7343553656697663,
+   "params_per_stroke": 7.755968836391053,
+   "compression_ratio": 10.621172353455819,
+   "ms_per_stroke": 2.250780459914652,
+   "top1_recall@0.08": 0.70545363156572,
+   "top3_recall@0.08": 0.7637597386277959,
+   "kinds": {
+    "Arc": 3459,
+    "Segment": 3341,
+    "Dot": 101
+   }
+  },
+  {
+   "types": "Segment+Arc+Bezier",
+   "lambda": 0.25,
+   "strokes": 3979,
+   "rms_units": 0.037263405839822634,
+   "max_err_p50": 0.0288505401403707,
+   "max_err_p95": 0.1297100933129078,
+   "prims_per_stroke": 1.8567479266147273,
+   "params_per_stroke": 10.171399849208344,
+   "compression_ratio": 8.09893259537458,
+   "ms_per_stroke": 2.610476226438788,
+   "top1_recall@0.08": 0.896456396079417,
+   "top3_recall@0.08": 0.8984669514953506,
+   "kinds": {
+    "Bezier": 2007,
+    "Arc": 3094,
+    "Segment": 2186,
+    "Dot": 101
+   }
+  },
+  {
+   "types": "Segment+Arc+Bezier",
+   "lambda": 0.5,
+   "strokes": 3979,
+   "rms_units": 0.03833647777624786,
+   "max_err_p50": 0.033633978179544485,
+   "max_err_p95": 0.1299842624960256,
+   "prims_per_stroke": 1.791153556169892,
+   "params_per_stroke": 9.520482533299823,
+   "compression_ratio": 8.652658254580011,
+   "ms_per_stroke": 2.572240454385493,
+   "top1_recall@0.08": 0.8934405629555164,
+   "top3_recall@0.08": 0.8984669514953506,
+   "kinds": {
+    "Bezier": 1664,
+    "Arc": 2920,
+    "Segment": 2442,
+    "Dot": 101
+   }
+  },
+  {
+   "types": "Segment+Arc+Bezier",
+   "lambda": 1.0,
+   "strokes": 3979,
+   "rms_units": 0.0403497231115473,
+   "max_err_p50": 0.03956777673957034,
+   "max_err_p95": 0.1328688325895872,
+   "prims_per_stroke": 1.700427243025886,
+   "params_per_stroke": 8.847951746670018,
+   "compression_ratio": 9.310344827586206,
+   "ms_per_stroke": 2.6048613686856243,
+   "top1_recall@0.08": 0.8580045237496858,
+   "top3_recall@0.08": 0.8931892435285248,
+   "kinds": {
+    "Bezier": 1421,
+    "Arc": 2660,
+    "Segment": 2584,
+    "Dot": 101
+   }
+  },
+  {
+   "types": "Segment+Arc+Bezier",
+   "lambda": 2.0,
+   "strokes": 3979,
+   "rms_units": 0.043619807878441996,
+   "max_err_p50": 0.04861408956793651,
+   "max_err_p95": 0.13736672872670389,
+   "prims_per_stroke": 1.6132194018597639,
+   "params_per_stroke": 8.24026137220407,
+   "compression_ratio": 9.996950103696474,
+   "ms_per_stroke": 2.7491524729831682,
+   "top1_recall@0.08": 0.7735611962804725,
+   "top3_recall@0.08": 0.8693138979643127,
+   "kinds": {
+    "Bezier": 1258,
+    "Arc": 2282,
+    "Segment": 2778,
+    "Dot": 101
+   }
+  }
+ ]
+}

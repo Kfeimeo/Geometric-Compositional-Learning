@@ -1,0 +1,13 @@
+digraph egraph { compound=true; node [shape=box, fontsize=9];
+subgraph cluster_0 { label="e0"; style=dashed;
+n0_0 [label="Bez …"];
+}
+subgraph cluster_1 { label="e1"; style=dashed;
+n1_0 [label="Arc …"];
+}
+subgraph cluster_2 { label="e2"; style=dashed;
+n2_0 [label="Join"];
+}
+n2_0 -> n0_0 [lhead=cluster_0];
+n2_0 -> n1_0 [lhead=cluster_1];
+}

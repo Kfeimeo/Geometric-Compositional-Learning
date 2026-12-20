@@ -1,0 +1,7 @@
+True algebraic {'unique': 250, 'seconds': 2.382566340000267, 'peak_mem_mb': 17.743334, 'mean_size_after': 4.388, 'groups_fully_merged': 250, 'max_semantic_deviation': 1.0658141036401503e-14}
+True algebraic+geometric {'unique': 250, 'seconds': 1.3167388550000396, 'peak_mem_mb': 0.07768, 'mean_size_after': 4.388, 'groups_fully_merged': 250, 'max_semantic_deviation': 1.0658141036401503e-14}
+True egraph {'groups': 250, 'candidates': 2250, 'unique': 250, 'seconds': 142.68339805199957, 'peak_mem_mb': 43.140573, 'groups_fully_merged': 250, 'enodes_total': 83396, 'stop_reasons': {'saturated': 224, 'iteration limit': 20, 'time limit': 6}, 'max_semantic_deviation': 7.105427357601002e-15}
+False algebraic {'unique': 1180, 'seconds': 2.869942968000032, 'peak_mem_mb': 18.715654, 'mean_size_after': 5.680888888888889, 'groups_fully_merged': 3, 'max_semantic_deviation': 1.7763568394002505e-14}
+False algebraic+geometric {'unique': 573, 'seconds': 2.564914604000478, 'peak_mem_mb': 1.954367, 'mean_size_after': 4.388, 'groups_fully_merged': 62, 'max_semantic_deviation': 1.7763568394002505e-14}
+False egraph {'groups': 100, 'candidates': 900, 'unique': 153, 'seconds': 319.8739163050004, 'peak_mem_mb': 266.315848, 'groups_fully_merged': 60, 'enodes_total': 370987, 'stop_reasons': {'time limit': 72, 'node limit': 27, 'saturated': 1}, 'max_semantic_deviation': 7.105427357601002e-15}
+[saved results/exp_b_canonical.json]

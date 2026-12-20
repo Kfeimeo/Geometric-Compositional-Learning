@@ -1,0 +1,5 @@
+True algebraic {'unique': 250, 'seconds': 2.3787107480002305, 'peak_mem_mb': 17.743262, 'mean_size_after': 4.388, 'groups_fully_merged': 250, 'max_semantic_deviation': 1.0658141036401503e-14}
+True algebraic+geometric {'unique': 836, 'seconds': 6.2327281109996875, 'peak_mem_mb': 29.061515, 'mean_size_after': 4.388, 'groups_fully_merged': 15, 'max_semantic_deviation': 1.0658141036401503e-14}
+True egraph {'unique': 250, 'seconds': 133.19728771300015, 'peak_mem_mb': 30.336444, 'groups_fully_merged': 250, 'enodes_total': 83234, 'stop_reasons': {'saturated': 227, 'iteration limit': 20, 'time limit': 3}, 'max_semantic_deviation': 5.329070518200751e-15}
+False algebraic {'unique': 1180, 'seconds': 2.7000482499997815, 'peak_mem_mb': 29.296118, 'mean_size_after': 5.680888888888889, 'groups_fully_merged': 3, 'max_semantic_deviation': 1.7763568394002505e-14}
+False algebraic+geometric {'unique': 1241, 'seconds': 6.747125098000197, 'peak_mem_mb': 27.884964, 'mean_size_after': 4.388, 'groups_fully_merged': 2, 'max_semantic_deviation': 3.3861802251067274e-14}

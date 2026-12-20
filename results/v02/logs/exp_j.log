@@ -1,0 +1,16 @@
+[saved results/v02/audit/feature_scales_v01.json]
+[saved results/v02/audit/feature_scales_inv.json]
+[saved results/v02/audit/feature_invariance.csv: 4774 rows]
+[saved results/v02/audit/feature_invariance_summary.json]
+{'feature_set': 'J0_original110', 'dim': 110, 'top1': 0.8612, 'top5': 0.9817, 'macro_f1': 0.7527, 'train_seconds': 3.1639, 'sir_exact_mean': 0.7637, 'sir_exact_min': 0.514, 'cpr_exact_mean': 0.7868}
+{'feature_set': 'J1_remove_sensitive(C,D)', 'dim': 5, 'top1': 0.4218, 'top5': 0.7419, 'macro_f1': 0.1411, 'train_seconds': 1.0356, 'sir_exact_mean': 0.995, 'sir_exact_min': 0.9859, 'cpr_exact_mean': 0.9976}
+{'feature_set': 'J1b_remove_sensitive(C)_keep_temporal', 'dim': 47, 'top1': 0.8742, 'top5': 0.978, 'macro_f1': 0.7373, 'train_seconds': 1.7813, 'sir_exact_mean': 0.7446, 'sir_exact_min': 0.4477, 'cpr_exact_mean': 0.7604}
+{'feature_set': 'J2_integral', 'dim': 67, 'top1': 0.8467, 'top5': 0.9757, 'macro_f1': 0.715, 'train_seconds': 1.7237, 'sir_exact_mean': 1.0, 'sir_exact_min': 1.0, 'cpr_exact_mean': 1.0}
+{'feature_set': 'J3_topology', 'dim': 18, 'top1': 0.5318, 'top5': 0.8614, 'macro_f1': 0.3473, 'train_seconds': 1.0187, 'sir_exact_mean': 0.996, 'sir_exact_min': 0.9884, 'cpr_exact_mean': 0.9978}
+{'feature_set': 'J4_region', 'dim': 54, 'top1': 0.8035, 'top5': 0.961, 'macro_f1': 0.6387, 'train_seconds': 1.5129, 'sir_exact_mean': 0.995, 'sir_exact_min': 0.9859, 'cpr_exact_mean': 0.9981}
+{'feature_set': 'J5_integral+topology', 'dim': 85, 'top1': 0.8564, 'top5': 0.9764, 'macro_f1': 0.7402, 'train_seconds': 2.0619, 'sir_exact_mean': 0.9989, 'sir_exact_min': 0.997, 'cpr_exact_mean': 0.9996}
+{'feature_set': 'J6_integral+topology+region', 'dim': 139, 'top1': 0.8585, 'top5': 0.9802, 'macro_f1': 0.7523, 'train_seconds': 2.9732, 'sir_exact_mean': 0.9987, 'sir_exact_min': 0.9966, 'cpr_exact_mean': 0.9996}
+{'feature_set': 'J7_invariant+temporal', 'dim': 185, 'top1': 0.8629, 'top5': 0.9843, 'macro_f1': 0.7663, 'train_seconds': 3.6956, 'sir_exact_mean': 0.8701, 'sir_exact_min': 0.5147, 'cpr_exact_mean': 0.8864}
+{'feature_set': 'J7b_original110+invariant', 'dim': 249, 'top1': 0.8633, 'top5': 0.9824, 'macro_f1': 0.7566, 'train_seconds': 4.6904, 'sir_exact_mean': 0.8857, 'sir_exact_min': 0.6093, 'cpr_exact_mean': 0.9078}
+[saved results/v02/experiment_j/experiment_j.csv: 10 rows]
+[saved results/v02/experiment_j/experiment_j.json]
