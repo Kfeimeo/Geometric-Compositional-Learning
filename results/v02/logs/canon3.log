@@ -1,0 +1,52 @@
+start 0.24666666666666667
+search.unexplained -8.0 0.24666666666666667 reject
+search.unexplained -20.0 0.24666666666666667 reject
+search.lambda_size 0.5 0.22666666666666666 reject
+search.lambda_size 1.0 0.21 reject
+search.lambda_size -0.5 0.22666666666666666 reject
+w_pair 0.25 0.24666666666666667 reject
+w_pair 1.0 0.22666666666666666 reject
+w_cls 0.5 0.24666666666666667 reject
+w_cls 2.0 0.24 reject
+w_rel 0.5 0.22333333333333333 reject
+w_rel 2.0 0.24666666666666667 reject
+w_lm 1.0 0.24666666666666667 reject
+w_lm 3.0 0.23333333333333334 reject
+[saved results/v02/experiment_k/tuning_Cd2w_t.json]
+start 0.14
+search.unexplained -8.0 0.14 reject
+search.unexplained -20.0 0.14 reject
+search.lambda_t 0.5 0.12333333333333334 reject
+search.lambda_t 1.0 0.12333333333333334 reject
+search.lambda_t 2.0 0.12333333333333334 reject
+search.lambda_t 4.0 0.12333333333333334 reject
+search.lambda_size 0.5 0.11 reject
+search.lambda_size 1.0 0.09 reject
+search.lambda_size -0.5 0.14666666666666667 accept
+w_pair 0.25 0.15666666666666668 accept
+w_pair 1.0 0.12666666666666668 reject
+w_cls 0.5 0.15666666666666668 reject
+w_cls 2.0 0.15666666666666668 reject
+w_rel 0.5 0.14 reject
+w_rel 2.0 0.15666666666666668 reject
+w_lm 1.0 0.16666666666666666 accept
+w_lm 3.0 0.14 reject
+[saved results/v02/experiment_k/tuning_Cx4d_t.json]
+[saved results/v02/experiment_k/per_expression_Cd2w_t_CROHME2023_val.csv.gz: 555 rows]
+[saved results/v02/experiment_k/report_Cd2w_t_CROHME2023_val.json]
+Cd2w_t {'expression_rate': 0.1694, 'structure_rate': 0.2613, 'seg_f1': 0.8121, 'symbol_recall(seg+label)': 0.7261, 'cand_recall': 0.98, 'oracle_expr_recall(parsed candidates)': 0.2234, 'mean_candidates': 143.0306, 'seconds_median': 0.2866, 'seconds_p95': 0.9865, 'inv_accepted': 0, 'fm_accepted': 0}
+[saved results/v02/experiment_k/per_expression_Cx4d_t_CROHME2023_val.csv.gz: 555 rows]
+[saved results/v02/experiment_k/report_Cx4d_t_CROHME2023_val.json]
+Cx4d_t {'expression_rate': 0.155, 'structure_rate': 0.2631, 'seg_f1': 0.7393, 'symbol_recall(seg+label)': 0.6683, 'cand_recall': 0.9423, 'oracle_expr_recall(parsed candidates)': 0.191, 'mean_candidates': 316.0973, 'seconds_median': 0.4429, 'seconds_p95': 2.9283, 'inv_accepted': 0, 'fm_accepted': 0}
+0 17 22
+100 1791 364
+200 3550 584
+300 5318 991
+400 7081 1351
+500 8848 1836
+[saved results/v02/experiment_h/per_expression_Cd2w_t_quick.csv.gz: 9800 rows]
+[saved results/v02/experiment_h/per_symbol_Cd2w_t_quick.csv.gz: 90704 rows]
+[saved results/v02/experiment_h/summary_Cd2w_t_quick.csv: 15 rows]
+[saved results/v02/experiment_h/summary_Cd2w_t_quick.json]
+0 17 28
+100 1791 647
