@@ -1,0 +1,20 @@
+{'spec': 'corner45+join+dir', 'n_expressions': 12024, 'pieces_per_stroke': 1.7919086913302273, 'gt_symbols_lost_to_cross_symbol_joins': 4, 'n_gt_symbols': 118995, 'pieces_per_symbol_cdf': {'1': 0.22495062817765452, '2': 0.5728055800663894, '3': 0.8263204336316652, '4': 0.9330644144711963, '6': 0.9821421068112105, '8': 0.9939325181730325, '10': 0.9988823059792429, '12': 0.9998655405689315}} 234 s
+registered Cd2w 240 s
+registered Cd2dw 246 s
+registered Cd4d 253 s
+[saved results/v02/experiment_k/canon_stats_corner45_join_dir.json]
+[saved results/v02/experiment_k/per_expression_Cd2w_CROHME2023_val.csv.gz: 555 rows]
+[saved results/v02/experiment_k/report_Cd2w_CROHME2023_val.json]
+Cd2w {'expression_rate': 0.1622, 'structure_rate': 0.2577, 'seg_f1': 0.8086, 'symbol_recall(seg+label)': 0.7207, 'cand_recall': 0.9801, 'oracle_expr_recall(parsed candidates)': 0.2144, 'mean_candidates': 141.8955, 'seconds_median': 0.2937, 'seconds_p95': 1.0011, 'inv_accepted': 0, 'fm_accepted': 0}
+[saved results/v02/experiment_k/per_expression_Cd2dw_CROHME2023_val.csv.gz: 555 rows]
+[saved results/v02/experiment_k/report_Cd2dw_CROHME2023_val.json]
+Cd2dw {'expression_rate': 0.173, 'structure_rate': 0.2937, 'seg_f1': 0.8275, 'symbol_recall(seg+label)': 0.7461, 'cand_recall': 0.9801, 'oracle_expr_recall(parsed candidates)': 0.2252, 'mean_candidates': 141.8955, 'seconds_median': 0.3384, 'seconds_p95': 1.1219, 'inv_accepted': 0, 'fm_accepted': 0}
+[saved results/v02/experiment_k/per_expression_Cd4d_CROHME2023_val.csv.gz: 555 rows]
+[saved results/v02/experiment_k/report_Cd4d_CROHME2023_val.json]
+Cd4d {'expression_rate': 0.1658, 'structure_rate': 0.2667, 'seg_f1': 0.7912, 'symbol_recall(seg+label)': 0.7284, 'cand_recall': 0.9407, 'oracle_expr_recall(parsed candidates)': 0.2054, 'mean_candidates': 321.8018, 'seconds_median': 0.5047, 'seconds_p95': 3.0607, 'inv_accepted': 0, 'fm_accepted': 0}
+start 0.24333333333333335
+search.unexplained -8.0 0.24333333333333335 reject
+search.unexplained -20.0 0.24333333333333335 reject
+search.lambda_size 0.5 0.22333333333333333 reject
+search.lambda_size 1.0 0.21666666666666667 reject
+search.lambda_size -0.5 0.22333333333333333 reject

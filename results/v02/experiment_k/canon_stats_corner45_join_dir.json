@@ -16,15 +16,15 @@
  },
  "pair_merge_fraction": 0.6255583973907771,
  "meta": {
-  "git_commit": "2b192d64673ef940a98ae681ae4ec3a376439f45",
-  "git_dirty": true,
+  "git_commit": "0f14fd20aae563a95141bbe282ec350c0174f4aa",
+  "git_dirty": false,
   "python": "3.13.18",
   "numpy": "2.5.3",
   "scipy": "1.18.1",
   "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
   "cpu_count": 4,
-  "time": "2026-12-20 06:07:26",
-  "peak_rss_mb_self": 2498.58984375,
-  "peak_rss_mb_children": 2498.58984375
+  "time": "2026-12-20 08:21:39",
+  "peak_rss_mb_self": 2514.09375,
+  "peak_rss_mb_children": 2514.09375
  }
 }
