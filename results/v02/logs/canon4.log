@@ -18,3 +18,90 @@ search.unexplained -20.0 0.24333333333333335 reject
 search.lambda_size 0.5 0.22333333333333333 reject
 search.lambda_size 1.0 0.21666666666666667 reject
 search.lambda_size -0.5 0.22333333333333333 reject
+w_pair 0.25 0.24333333333333335 reject
+w_pair 1.0 0.23 reject
+w_cls 0.5 0.24333333333333335 reject
+w_cls 2.0 0.25 accept
+w_rel 0.5 0.23 reject
+w_rel 2.0 0.25 reject
+w_lm 1.0 0.24333333333333335 reject
+w_lm 3.0 0.25333333333333335 accept
+[saved results/v02/experiment_k/tuning_Cd2w_t.json]
+[saved results/v02/experiment_k/per_expression_Cd2w_t_CROHME2023_val.csv.gz: 555 rows]
+[saved results/v02/experiment_k/report_Cd2w_t_CROHME2023_val.json]
+Cd2w_t {'expression_rate': 0.1532, 'structure_rate': 0.2523, 'seg_f1': 0.8104, 'symbol_recall(seg+label)': 0.727, 'cand_recall': 0.9801, 'oracle_expr_recall(parsed candidates)': 0.2036, 'mean_candidates': 141.8955, 'seconds_median': 0.2955, 'seconds_p95': 1.0117, 'inv_accepted': 0, 'fm_accepted': 0}
+[saved results/v02/experiment_k/per_expression_Cd2w_t_CROHME2023_test.csv.gz: 2300 rows]
+[saved results/v02/experiment_k/report_Cd2w_t_CROHME2023_test.json]
+Cd2w_t {'expression_rate': 0.1905, 'structure_rate': 0.3145, 'seg_f1': 0.8203, 'symbol_recall(seg+label)': 0.735, 'cand_recall': 0.9892, 'oracle_expr_recall(parsed candidates)': 0.244, 'mean_candidates': 139.4645, 'seconds_median': 0.3109, 'seconds_p95': 0.9823, 'inv_accepted': 0, 'fm_accepted': 0}
+[saved results/v02/experiment_k/per_expression_Cx4d_t_CROHME2023_test.csv.gz: 2300 rows]
+[saved results/v02/experiment_k/report_Cx4d_t_CROHME2023_test.json]
+Cx4d_t {'expression_rate': 0.1701, 'structure_rate': 0.2793, 'seg_f1': 0.7584, 'symbol_recall(seg+label)': 0.6845, 'cand_recall': 0.9574, 'oracle_expr_recall(parsed candidates)': 0.2197, 'mean_candidates': 321.9191, 'seconds_median': 0.6117, 'seconds_p95': 3.2048, 'inv_accepted': 0, 'fm_accepted': 0}
+[saved results/v02/experiment_k/experiment_k_CROHME2023_val.csv: 47 rows]
+[saved results/v02/experiment_k/experiment_k_CROHME2023_val.json]
+C2dw           0.1712 -0.0378 (-0.0703, -0.0054) 0.336
+C2w            0.1694 -0.0396 (-0.0721, -0.0054) 0.328
+C4             0.1604 -0.0486 (-0.0793, -0.0144) 0.527
+C4d            0.1568 -0.0523 (-0.0829, -0.0216) 0.489
+Cd2dw          0.173 -0.036 (-0.0685, -0.0018) 0.338
+Cd2w           0.1622 -0.0468 (-0.0793, -0.0108) 0.294
+Cd2w_t         0.1532 -0.0559 (-0.0883, -0.0216) 0.296
+Cd4d           0.1658 -0.0432 (-0.0757, -0.009) 0.505
+Cx4            0.1459 -0.0631 (-0.0955, -0.0288) 0.422
+Cx4d           0.1514 -0.0577 (-0.0901, -0.0234) 0.527
+Cx4d_t         0.155 -0.0541 (-0.0865, -0.0216) 0.443
+K0             0.209 0.0 (0.0, 0.0) 0.01
+K0r            0.2054 -0.0036 (-0.0181, 0.0126) 0.01
+K1             0.2018 -0.0072 (-0.0216, 0.0073) 0.011
+K1w            0.2 -0.009 (-0.0252, 0.0072) 0.012
+K2             0.2126 0.0036 (-0.0253, 0.0324) 0.061
+K2d            0.2198 0.0108 (-0.0162, 0.0378) 0.068
+K2d_t          0.2162 0.0072 (-0.0198, 0.0378) 0.066
+K2dw           0.2054 -0.0036 (-0.0306, 0.0252) 0.097
+K2dw_t         0.2252 0.0162 (-0.0108, 0.0468) 0.1
+K2w            0.2036 -0.0054 (-0.0378, 0.0252) 0.092
+K3             0.2 -0.009 (-0.0252, 0.009) 0.012
+K3w            0.1784 -0.0306 (-0.0523, -0.0108) 0.02
+K4             0.2054 -0.0036 (-0.0342, 0.0271) 0.078
+K4d            0.2252 0.0162 (-0.0108, 0.0432) 0.087
+K4dw           0.1946 -0.0144 (-0.0432, 0.0144) 0.193
+K4dw_t         0.1982 -0.0108 (-0.0378, 0.0162) 0.203
+K4w            0.164 -0.045 (-0.0757, -0.0144) 0.187
+K4w_t          0.1856 -0.0234 (-0.0577, 0.009) 0.182
+K5_K2dw_t_k10  0.227 0.018 (-0.009, 0.0486) 0.104
+K5_K2dw_t_k1   0.2054 -0.0036 (-0.0288, 0.0252) 0.096
+K5_K2dw_t_k30  0.227 0.018 (-0.009, 0.0486) 0.119
+K5_K4d_k10     0.227 0.018 (-0.009, 0.045) 0.092
+K5_K4d_k1      0.2018 -0.0072 (-0.0361, 0.0216) 0.084
+K5_K4d_k30     0.227 0.018 (-0.009, 0.045) 0.116
+K6_K2dw_t      0.2252 0.0162 (-0.0108, 0.0468) 0.107
+K6_K4d         0.2252 0.0162 (-0.0108, 0.0432) 0.097
+K7_K2dw_t      0.2252 0.0162 (-0.0108, 0.0468) 0.11
+K7_K4d         0.2288 0.0198 (-0.0072, 0.0468) 0.098
+K7inv_K2dw_t   0.2252 0.0162 (-0.0108, 0.0468) 0.097
+K7inv_K4d      0.2288 0.0198 (-0.0072, 0.0468) 0.086
+K8_K2dw_t      0.218 0.009 (-0.0234, 0.0414) 0.236
+K8_K4d         0.2216 0.0126 (-0.0198, 0.0432) 0.211
+K9_K2dw_t_T1   0.227 0.018 (-0.009, 0.0486) 0.113
+K9_K2dw_t_T2   0.2252 0.0162 (-0.0108, 0.0468) 0.106
+K9_K4d_T1      0.227 0.018 (-0.009, 0.045) 0.092
+K9_K4d_T2      0.2252 0.0162 (-0.0108, 0.0432) 0.092
+[saved results/v02/experiment_k/experiment_k_CROHME2023_test.csv: 8 rows]
+[saved results/v02/experiment_k/experiment_k_CROHME2023_test.json]
+Cd2w_t         0.1905 -0.06 (-0.0783, -0.0422) 0.311
+Cx4d_t         0.1701 -0.0804 (-0.0983, -0.063) 0.612
+K0             0.2505 0.0 (0.0, 0.0) 0.01
+K2dw_t         0.2919 0.0413 (0.0257, 0.0578) 0.098
+K4             0.241 -0.0096 (-0.0257, 0.0065) 0.088
+K4d            0.2658 0.0152 (0.0, 0.0296) 0.094
+K5_K2dw_t_k10  0.294 0.0435 (0.0274, 0.06) 0.104
+K7_K4d         0.2684 0.0178 (0.0022, 0.0322) 0.107
+0 17 28
+100 1791 426
+200 3550 674
+300 5318 1120
+400 7081 1520
+500 8848 2016
+[saved results/v02/experiment_h/per_expression_Cd2w_t_quick.csv.gz: 9800 rows]
+[saved results/v02/experiment_h/per_symbol_Cd2w_t_quick.csv.gz: 90704 rows]
+[saved results/v02/experiment_h/summary_Cd2w_t_quick.csv: 15 rows]
+[saved results/v02/experiment_h/summary_Cd2w_t_quick.json]
