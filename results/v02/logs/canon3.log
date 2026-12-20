@@ -50,3 +50,6 @@ Cx4d_t {'expression_rate': 0.155, 'structure_rate': 0.2631, 'seg_f1': 0.7393, 's
 [saved results/v02/experiment_h/summary_Cd2w_t_quick.json]
 0 17 28
 100 1791 647
+200 3550 1043
+300 5318 1999
+400 7081 2958
