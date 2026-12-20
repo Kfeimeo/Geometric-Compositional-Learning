@@ -101,10 +101,10 @@ v0.2 是在 v0.1 之上的**增量**研究（v0.1 的代码、模型与 `results
 
 - 新代码：`src/geonesy/v02/`（精确 Slice 与积分节点 `geom.py`、扰动库 `perturb.py`、不变特征 `features2.py`、
   空间候选与 K-best 覆盖搜索 `latent.py`、联合系统 `system.py`、逆向约束 `inverse.py`、泛型布局 `layout.py`、
-  概念实例 `concepts2.py`、重建能量 `recon.py`）
-- 实验脚本：`experiments/v02/`；一键复现：`bash scripts/run_v02.sh all`（或 `baseline|audit|H|I|J|K|L|M|figures|report|tests` 单步，结果有缓存、可断点续跑）
-- 结果：`results/v02/`（`report.html` 是离线报告，`summary.csv/json` 是汇总，`figures/` 15 张图，`cases/` A–G 案例）
-- 文档：[`docs/v02_findings.md`](docs/v02_findings.md)（**结论与 Q1–Q17 的回答，先读这个**）、
+  概念实例 `concepts2.py`、重建能量 `recon.py`、转折点规范化 `canon.py`）
+- 实验脚本：`experiments/v02/`；一键复现：`bash scripts/run_v02.sh all`（或 `baseline|audit|H|I|J|K|C|L|M|figures|report|tests` 单步，结果有缓存、可断点续跑）
+- 结果：`results/v02/`（`report.html` 是离线报告，`summary.csv/json` 是汇总，`figures/` 16 张图，`cases/` A–G 案例）
+- 文档：[`docs/v02_findings.md`](docs/v02_findings.md)（**结论与 Q1–Q17 的回答，先读这个**；第 17 节是追加的「转折处自动切分」假设）、
   [`docs/segmentation_invariance.md`](docs/segmentation_invariance.md)（定义与定理）、
   [`docs/latent_segmentation.md`](docs/latent_segmentation.md)、[`docs/joint_parsing.md`](docs/joint_parsing.md)、
   [`docs/inverse_feedback.md`](docs/inverse_feedback.md)、[`docs/v02_experimental_protocol.md`](docs/v02_experimental_protocol.md)

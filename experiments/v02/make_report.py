@@ -131,6 +131,16 @@ if __name__ == "__main__":
         A(table(final["rows"], [c for c in ("system", "subset", "n_evaluable", "expression_rate", "expression_rate_lo", "expression_rate_hi", "delta_vs_K0", "delta_lo", "delta_hi", "structure_rate", "seg_f1", "seconds_median") if any(c in r for r in final["rows"])]))
         if final.get("note"):
             A(f"<p>{html.escape(final['note'])}</p>")
+    A("<h2>Hypothesis C (added after the first round) - segment at turning points, recognise smooth pieces</h2>")
+    A("<p>Systems C* / Cd* / Cx* in the tables above recognise corner-canonical pieces instead of the writer's strokes "
+      "(<code>src/geonesy/v02/canon.py</code>: split at tangent turns &gt; 45 deg, join smooth continuations, canonical direction, canonical order). "
+      "Their test-set rows are a second, post-hoc look at the test set. Interpretation: <code>docs/v02_findings.md</code>, section 17.</p>")
+    for f in sorted((OUT / "experiment_k").glob("canon_stats_*.json")):
+        A(f"<pre>{html.escape(json.dumps({k: v for k, v in json.load(open(f)).items() if k != 'meta'}, indent=1))}</pre>")
+    cs = J("experiment_j/canon_symbols.json")
+    if cs:
+        A("<h3>Isolated symbols in the canonical piece space (protocol of experiment J)</h3>" + table(cs["rows"], ["canon", "features", "n_symbols", "top1", "top1_lo", "top1_hi"]))
+    A(fig(16, "Figure 16 - corner-canonical systems under segmentation / direction / order perturbations"))
     A("<h2>7. Experiment L - generic layout and unseen compositions</h2>")
     if L:
         A(f"<p>{html.escape(str(L.get('note', '')))}</p>")
