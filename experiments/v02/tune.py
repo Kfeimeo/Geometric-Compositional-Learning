@@ -24,7 +24,10 @@ def getv(s, key):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("base"); ap.add_argument("name"); ap.add_argument("--n", type=int, default=300)
+    ap.add_argument("--keys", nargs="*", help="restrict the coordinate search to these weights")
     a = ap.parse_args()
+    if a.keys:
+        GRID = [g for g in GRID if g[0] in a.keys]
     s = copy.deepcopy(get_system(a.base))
     tmp = "_tune_" + a.name
 

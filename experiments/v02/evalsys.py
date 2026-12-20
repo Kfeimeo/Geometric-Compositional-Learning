@@ -28,14 +28,20 @@ def _work(arg):
     pred = SymLG(labels=r.labels(), edges=r.edges())
     gtlg = SymLG(labels=dict(g["labels"]), edges=list(g["edges"]))
     c = symlg_compare(pred, gtlg)
-    gts = {h: (frozenset(idx), "COMMA" if lab == "," else lab) for lab, idx, h in g["groups"] if h}
+    cm = r.stats.get("canon_members") if v2 else None
+    if cm is not None:                                   # ground-truth groups expressed in canonical piece indices (scoring only)
+        mp = lambda idx: tuple(i for i, m in enumerate(cm) if m and set(m) <= set(idx))
+        d["n_pieces"] = len(cm)
+    else:
+        mp = lambda idx: idx
+    gts = {h: (frozenset(mp(idx)), "COMMA" if lab == "," else lab) for lab, idx, h in g["groups"] if h}
     ps = {x.sid: (frozenset(x.strokes), "COMMA" if x.label == "," else x.label) for x in r.symbols}
     sl = stroke_level(ps, r.edges(), gts, gtlg.edges)
     gsup = {v[0] for v in gts.values()}
     psup = {v[0] for v in ps.values()}
     d.update(correct=int(c["exact"]), structure=int(c["structure"]), sym_errors=c["sym_errors"], rel_errors=c["rel_errors"],
              seg_tp=sl["seg_tp"], seg_pred=sl["seg_pred"], seg_gt=sl["seg_gt"], cls_ok=sl["cls_ok"],
-             seg_correct=int(gsup == psup and len(g["groups"]) == g["n_gt_symbols"]), n_strokes=len(es.strokes),
+             seg_correct=int(gsup == psup and len(g["groups"]) == g["n_gt_symbols"]), n_strokes=len(es.strokes),  # noqa
              n_noncontig_pred=sum((max(x) - min(x) + 1) != len(x) for x in psup), n_unexplained=len(r.unexplained), score=r.score)
     if v2:
         st = r.stats

@@ -238,3 +238,24 @@ if L:
             ax.set_title(f"{n}\n(n={d['n_heldout_test_expr']})", fontsize=8); ax.set_ylim(0, 1)
         axes[0][0].set_ylabel("expression rate, oracle seg+labels\n(bar: composition held out of training; line: full training)")
         save(fig, "fig15_unseen_compositions.png")
+
+# ---- 16: corner-canonical systems (hypothesis C) under segmentation perturbations
+CAN = [("v01", "v0.1"), (f"{BEST}_quick", BEST), ("K4_quick", "K4 (invariant features only)"), ("Cd2w_t_quick", "Cd2w_t (corner pieces, time-contiguous)"),
+       ("Cx4d_t_quick", "Cx4d_t (corner pieces, canonical order)")]
+VAR = [("identity", "original"), ("H2_split_exact_k2", "each stroke\ncut in 2"), ("H2_split_exact_k3", "each stroke\ncut in 3"), ("H4_reverse_all", "all strokes\nreversed"),
+       ("H5_permute_global", "stroke order\nshuffled"), ("H8_duplicate", "strokes\nretraced")]
+HS = [(lab, hsum(tag)) for tag, lab in CAN if hsum(tag)]
+if len(HS) >= 4 and all(v in h for _, h in HS[-2:] for v, _ in VAR):
+    fig, ax = plt.subplots(figsize=(9.2, 3.8))
+    w = 0.8 / len(HS)
+    for i, (lab, h) in enumerate(HS):
+        ys = [fl(h[v]["acc"]) if v in h else np.nan for v, _ in VAR]
+        xs = np.arange(len(VAR)) - 0.4 + w * (i + 0.5)
+        ax.bar(xs, ys, w * 0.92, color=C[i], label=lab)
+        for x, y in zip(xs, ys):
+            if y == y:
+                ax.text(x, y + 0.004, f"{100 * y:.0f}", ha="center", fontsize=7, color=INK)
+    ax.set_xticks(range(len(VAR))); ax.set_xticklabels([l for _, l in VAR]); ax.grid(axis="x", visible=False)
+    ax.set_ylabel("expression rate (dev, n=555)"); ax.set_title("Same ink geometry, different stroke segmentation / direction / order")
+    ax.legend(loc="upper left", bbox_to_anchor=(1.0, 1.0), fontsize=8)
+    save(fig, "fig16_corner_canonical_invariance.png")

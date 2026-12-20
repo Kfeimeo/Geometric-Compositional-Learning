@@ -81,6 +81,7 @@ class SystemV2:
     marginal_T: float = 0.0          # >0: tempered log-sum-exp over canonical classes instead of max
     w_rec: float = 0.0
     templates: object = None         # class raster templates for the reconstruction energy
+    canon: str = ""                  # stroke-level canonicalisation applied before recognition, e.g. "corner45+join"
     name: str = "v2"
     meta: dict = field(default_factory=dict)
 
@@ -193,6 +194,12 @@ class SystemV2:
 
     def recognize_summary(self, es: ExprSummary, oracle_symbols: list | None = None, trace: bool = False) -> Recognition:
         stats = {}
+        if self.canon and oracle_symbols is None:      # recognise the geometry-defined pieces, not the writer's strokes
+            from .canon import canonical
+            cv = canonical(es, self.canon)
+            es = cv.es
+            stats["canon_members"] = cv.members
+            stats["canon_info"] = dict(cv.info)
         self._cur = es
         fixed_labels = oracle_symbols is not None and all(len(s.alts) <= 1 for s in oracle_symbols)
         pool = None
